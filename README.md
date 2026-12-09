@@ -10,7 +10,7 @@
 
 ### Beautiful, buttery-smooth analog clocks for any web app.
 
-Bring your dashboards, world clocks, landing pages, and apps to life with **69 handcrafted vector watch dials** across 9 curated categories. Just drop in a single `<analog-clock>` tag — no build tools required, no bulky dependencies, and it works seamlessly everywhere from plain HTML to React, Vue, and Svelte.
+Bring your dashboards, world clocks, landing pages, and apps to life with **74 handcrafted vector watch dials** across 10 curated categories. Just drop in a single `<analog-clock>` tag — no build tools required, no bulky dependencies, and it works seamlessly everywhere from plain HTML to React, Vue, and Svelte.
 
 <p align="center">
   <a href="https://www.npmjs.com/package/clock-factory"><img src="https://img.shields.io/npm/v/clock-factory.svg?style=flat-square&color=3b82f6" alt="npm version"></a>
@@ -22,7 +22,7 @@ Bring your dashboards, world clocks, landing pages, and apps to life with **69 h
 <p align="center">
   <a href="https://codemasterabhishek.github.io/clock-factory/"><strong>Try the Interactive Demo</strong></a> &bull;
   <a href="#quick-start"><strong>Quick Start</strong></a> &bull;
-  <a href="#available-themes"><strong>Browse 69 Themes</strong></a> &bull;
+  <a href="#available-themes"><strong>Browse 74 Themes</strong></a> &bull;
   <a href="#api-reference"><strong>API Reference</strong></a> &bull;
   <a href="#custom-theme-authoring"><strong>Build Custom Dials</strong></a>
 </p>
@@ -33,7 +33,7 @@ Bring your dashboards, world clocks, landing pages, and apps to life with **69 h
 
 ## See It in Action
 
-Play with all 69 dials, test world timezones live, tweak hand colors, and copy ready-to-use code directly from the interactive showcase:
+Play with all 74 dials, test world timezones live, tweak hand colors, and copy ready-to-use code directly from the interactive showcase:
 
 **[codemasterabhishek.github.io/clock-factory](https://codemasterabhishek.github.io/clock-factory/)**
 
@@ -42,7 +42,7 @@ Play with all 69 dials, test world timezones live, tweak hand colors, and copy r
 ## Why Clock Factory?
 
 - **Works Anywhere**: Native `<analog-clock>` web component. Drop it into plain HTML or your favorite framework (React, Next.js, Vue, Nuxt, Svelte, Astro) with zero wrappers or setup headaches.
-- **69 Handcrafted Vector Designs**: Crisp, pure SVG dials across Places, Planets, Nature, Sci-Fi, Cute, Gaming, Luxury, Sport & Tool, and Countries that scale razor-sharp from compact dashboard widgets to giant 4K displays.
+- **74 Handcrafted Vector Designs**: Crisp, pure SVG dials across Places, Planets, Nature, Sci-Fi, Cute, Gaming, Minecraft, Luxury, Sport & Tool, and Countries that scale razor-sharp from compact dashboard widgets to giant 4K displays.
 - **Effortless World Timezones**: Pass any IANA timezone (like `timezone="Asia/Tokyo"` or `America/New_York`) and the clock handles the conversions natively.
 - **Buttery 60 FPS Sweep**: Toggle between a continuous, luxury mechanical sweep or a satisfying 1-second quartz stepping tick.
 - **Zero Dependencies**: Completely self-contained with built-in styles and SVGs. No external CSS files to import, no font downloads, and no framework dependencies.
@@ -146,7 +146,7 @@ The `<analog-clock>` element accepts the following attributes:
 
 | Attribute | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `theme` | `string` | `"india"` | Theme identifier from the built-in catalog (69 themes across 9 categories). |
+| `theme` | `string` | `"india"` | Theme identifier from the built-in catalog (74 themes across 10 categories). |
 | `timezone` | `string` | Local | Valid IANA timezone string (e.g., `"Asia/Kolkata"`, `"UTC"`). |
 | `smooth` | `boolean` | `true` | `true` for continuous 60 FPS sweep, `false` for 1-second quartz stepping. |
 | `size` | `string` | `"100%"` | Clock dimensions in CSS units (e.g., `"240px"`, `"16rem"`, `"100%"`). |
@@ -271,6 +271,17 @@ createClock('#clock-container', { theme: 'petra', size: '240px' });
 | `fantasy_grimoire` | **Arcane Mana Grimoire** | Obsidian & aged-brass alchemy summoning circle etched with runes and glowing cyan/amethyst cardinal mana crystals |
 | `isometric_voxel` | **Skyblock Voxel Island** | Isometric 3D floating cube sky-island with grass voxels, blocky oak tree, lantern, and cascading cyan waterfall |
 | `mecha_cockpit` | **Titan Mech Hangar HUD** | Armored steel bulkhead plates with hazard caution stripes, glowing hex energy lattice, hydraulic gauge arcs, and V-fin hands |
+
+### Minecraft Collection (5 Clocks)
+*Overworld day-night horology, Redstone Creeper engineering, Nether obsidian portals, Deepslate diamond mines, and the End*
+
+| Theme ID | Name | Description |
+| :--- | :--- | :--- |
+| `minecraft_clock` | **Minecraft Overworld Gold Clock** | Stepped gold-ingot pixel bezel, live rotating Day/Night sun-moon cycle dial, blocky oak & birch landscape, crafting blocks, and diamond sword hands |
+| `creeper_redstone` | **Creeper Redstone Circuit Watch** | Mossy emerald-ore stone bezel, 16x16 pixel Creeper camo mosaic, classic 8x8 Creeper face, live lit hour Redstone Lamps, TNT block, and battleaxe/blade hands |
+| `nether_portal` | **Nether Obsidian Portal Watch** | Netherrack & gold-ore bezel framing a swirling amethyst obsidian portal, floating Ghast, cyan soul lanterns, lava falls, and Blaze/Netherite hands |
+| `diamond_cave` | **Deepslate Diamond Mine Watch** | Ore-studded cobble & deepslate bezel with timber mineshaft torches, exposed diamond/emerald ores, amethyst geode cluster, minecart on rails, and diamond pickaxe hands |
+| `end_stronghold` | **End Stronghold Portal Watch** | Stronghold End Portal bezel socketed with 12 glowing Eyes of Ender, Ender Dragon silhouette, Purpur spire, End crystals, Enderman, and Purpur/End Rod hands |
 
 ### Luxury Haute Horlogerie (5 Clocks)
 *Fine mechanical complications, Grand Feu enamel, guilloché textures, and dive tools*

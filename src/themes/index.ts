@@ -25,9 +25,12 @@ import { chrono_reactorTheme } from './chrono_reactor';
 import { chronograph_pandaTheme } from './chronograph_panda';
 import { colosseumTheme } from './colosseum';
 import { coral_lagoonTheme } from './coral_lagoon';
+import { creeper_redstoneTheme } from './creeper_redstone';
 import { cyber_terminalTheme } from './cyber_terminal';
+import { diamond_caveTheme } from './diamond_cave';
 import { earth_orbitTheme } from './earth_orbit';
 import { egyptTheme } from './egypt';
+import { end_strongholdTheme } from './end_stronghold';
 import { fantasy_grimoireTheme } from './fantasy_grimoire';
 import { franceTheme } from './france';
 import { germanyTheme } from './germany';
@@ -43,11 +46,13 @@ import { japanTheme } from './japan';
 import { matcha_catTheme } from './matcha_cat';
 import { mecha_cockpitTheme } from './mecha_cockpit';
 import { mexicoTheme } from './mexico';
+import { minecraft_clockTheme } from './minecraft_clock';
 import { monarch_meadowTheme } from './monarch_meadow';
 import { moon_bunnyTheme } from './moon_bunny';
 import { moonphase_ivoryTheme } from './moonphase_ivory';
 import { mushroom_cottageTheme } from './mushroom_cottage';
 import { nebula_pillarsTheme } from './nebula_pillars';
+import { nether_portalTheme } from './nether_portal';
 import { netherlandsTheme } from './netherlands';
 import { newZealandTheme } from './newZealand';
 import { norwayTheme } from './norway';
@@ -122,13 +127,22 @@ const allBuiltInThemes: Record<string, ClockThemeRenderer> = {
   'coral_lagoon': coral_lagoonTheme,
   'coral-lagoon': coral_lagoonTheme,
   'coral lagoon': coral_lagoonTheme,
+  'creeper_redstone': creeper_redstoneTheme,
+  'creeper-redstone': creeper_redstoneTheme,
+  'creeper redstone': creeper_redstoneTheme,
   'cyber_terminal': cyber_terminalTheme,
   'cyber-terminal': cyber_terminalTheme,
   'cyber terminal': cyber_terminalTheme,
+  'diamond_cave': diamond_caveTheme,
+  'diamond-cave': diamond_caveTheme,
+  'diamond cave': diamond_caveTheme,
   'earth_orbit': earth_orbitTheme,
   'earth-orbit': earth_orbitTheme,
   'earth orbit': earth_orbitTheme,
   'egypt': egyptTheme,
+  'end_stronghold': end_strongholdTheme,
+  'end-stronghold': end_strongholdTheme,
+  'end stronghold': end_strongholdTheme,
   'fantasy_grimoire': fantasy_grimoireTheme,
   'fantasy-grimoire': fantasy_grimoireTheme,
   'fantasy grimoire': fantasy_grimoireTheme,
@@ -156,6 +170,9 @@ const allBuiltInThemes: Record<string, ClockThemeRenderer> = {
   'mecha-cockpit': mecha_cockpitTheme,
   'mecha cockpit': mecha_cockpitTheme,
   'mexico': mexicoTheme,
+  'minecraft_clock': minecraft_clockTheme,
+  'minecraft-clock': minecraft_clockTheme,
+  'minecraft clock': minecraft_clockTheme,
   'monarch_meadow': monarch_meadowTheme,
   'monarch-meadow': monarch_meadowTheme,
   'monarch meadow': monarch_meadowTheme,
@@ -171,6 +188,9 @@ const allBuiltInThemes: Record<string, ClockThemeRenderer> = {
   'nebula_pillars': nebula_pillarsTheme,
   'nebula-pillars': nebula_pillarsTheme,
   'nebula pillars': nebula_pillarsTheme,
+  'nether_portal': nether_portalTheme,
+  'nether-portal': nether_portalTheme,
+  'nether portal': nether_portalTheme,
   'netherlands': netherlandsTheme,
   'newZealand': newZealandTheme,
   'newzealand': newZealandTheme,
@@ -265,9 +285,12 @@ export {
   chronograph_pandaTheme,
   colosseumTheme,
   coral_lagoonTheme,
+  creeper_redstoneTheme,
   cyber_terminalTheme,
+  diamond_caveTheme,
   earth_orbitTheme,
   egyptTheme,
+  end_strongholdTheme,
   fantasy_grimoireTheme,
   franceTheme,
   germanyTheme,
@@ -283,11 +306,13 @@ export {
   matcha_catTheme,
   mecha_cockpitTheme,
   mexicoTheme,
+  minecraft_clockTheme,
   monarch_meadowTheme,
   moon_bunnyTheme,
   moonphase_ivoryTheme,
   mushroom_cottageTheme,
   nebula_pillarsTheme,
+  nether_portalTheme,
   netherlandsTheme,
   newZealandTheme,
   norwayTheme,

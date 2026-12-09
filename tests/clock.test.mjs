@@ -17,6 +17,8 @@ const NEW_THEMES = [
   'sleepy_owl', 'matcha_cat', 'moon_bunny', 'mushroom_cottage', 'boba_panda',
   // Gaming (5)
   'pixel_quest', 'arcade_cabinet', 'fantasy_grimoire', 'isometric_voxel', 'mecha_cockpit',
+  // Minecraft (5)
+  'minecraft_clock', 'creeper_redstone', 'nether_portal', 'diamond_cave', 'end_stronghold',
   // Luxury (5)
   'tourbillon_skeleton', 'moonphase_ivory', 'chronograph_panda', 'abyssal_diver', 'guilloche_emerald',
   // Sport (5)
@@ -79,6 +81,11 @@ test('getTheme and registerTheme resist prototype property lookups and poisoning
   assert.equal(getTheme('cherry blossom').name, 'cherry_blossom');
   assert.equal(getTheme('tourbillon-skeleton').name, 'tourbillon_skeleton');
   assert.equal(getTheme('alpine-compass').name, 'alpine_compass');
+  assert.equal(getTheme('minecraft-clock').name, 'minecraft_clock');
+  assert.equal(getTheme('creeper redstone').name, 'creeper_redstone');
+  assert.equal(getTheme('nether-portal').name, 'nether_portal');
+  assert.equal(getTheme('diamond cave').name, 'diamond_cave');
+  assert.equal(getTheme('end-stronghold').name, 'end_stronghold');
 
   assert.throws(() => registerTheme({ name: '__proto__', defaultColors: {}, renderDial: () => '', renderHands: () => '' }), /Invalid clock theme name/);
   assert.throws(() => registerTheme({ name: 'constructor', defaultColors: {}, renderDial: () => '', renderHands: () => '' }), /Invalid clock theme name/);
@@ -108,13 +115,13 @@ test('renderClockSVG escapes XML attributes/text and sanitizes color overrides',
   assert.equal(svg.includes('&lt;svg onload=alert(1)&gt;'), true);
 });
 
-test('All 69 built-in themes produce balanced SVG with valid <defs> and <use> refs', async () => {
+test('All 74 built-in themes produce balanced SVG with valid <defs> and <use> refs', async () => {
   const { builtInThemes, renderClockSVG, getTimeData } = await import('../dist/index.js');
   const uniqueThemes = new Map();
   for (const [k, t] of Object.entries(builtInThemes)) {
     if (!uniqueThemes.has(t)) uniqueThemes.set(t, k);
   }
-  assert.equal(uniqueThemes.size, 69);
+  assert.equal(uniqueThemes.size, 74);
 
   const sampleTime = {
     ...getTimeData('UTC', true),
@@ -164,7 +171,7 @@ test('All 69 built-in themes produce balanced SVG with valid <defs> and <use> re
   }
 });
 
-test('All 40 bespoke themes honor overrides/toggles, live complications, and getTimeData works cleanly', async () => {
+test('All 45 bespoke themes honor overrides/toggles, live complications, and getTimeData works cleanly', async () => {
   const { renderClockSVG, getTimeData } = await import('../dist/index.js');
   const tSample = {
     ...getTimeData('UTC', false),
@@ -204,6 +211,17 @@ test('All 40 bespoke themes honor overrides/toggles, live complications, and get
 
   const diver = renderClockSVG({ theme: 'abyssal_diver' }, tSample);
   assert.equal(diver.includes('>9</text>'), true);
+
+  // Live Minecraft Day/Night cycle disc and Redstone active hour lamp
+  const mcNoon = renderClockSVG({ theme: 'minecraft_clock' }, { ...tSample, hours: 12, minutes: 0 });
+  const mcMidnight = renderClockSVG({ theme: 'minecraft_clock' }, { ...tSample, hours: 0, minutes: 0 });
+  assert.equal(mcNoon.includes('rotate(0.00 150 100)'), true);
+  assert.equal(mcMidnight.includes('rotate(180.00 150 100)'), true);
+  assert.notEqual(mcNoon, mcMidnight);
+
+  const creeper10 = renderClockSVG({ theme: 'creeper_redstone' }, { ...tSample, hours: 10 });
+  const creeper4 = renderClockSVG({ theme: 'creeper_redstone' }, { ...tSample, hours: 4 });
+  assert.notEqual(creeper10, creeper4);
 
   const indiaCjs = require('../dist/themes/india.cjs');
   assert.equal(indiaCjs.indiaTheme.name, 'india');

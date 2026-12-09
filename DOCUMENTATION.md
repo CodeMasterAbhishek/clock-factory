@@ -1,6 +1,6 @@
 # Clock Factory Documentation
 
-This document provides detailed technical information on the API, available themes (69 total across 9 categories), and advanced customization for the `<analog-clock>` web component.
+This document provides detailed technical information on the API, available themes (74 total across 10 categories), and advanced customization for the `<analog-clock>` web component.
 
 ---
 
@@ -105,6 +105,17 @@ Instances of `AnalogClock` expose the following methods when accessed via JavaSc
 | `fantasy_grimoire` | **Arcane Mana Grimoire** | Obsidian & aged-brass alchemy summoning circle etched with runes and glowing cyan/amethyst cardinal mana crystals |
 | `isometric_voxel` | **Skyblock Voxel Island** | Isometric 3D floating cube sky-island with grass voxels, blocky oak tree, lantern, and cascading cyan waterfall |
 | `mecha_cockpit` | **Titan Mech Hangar HUD** | Armored steel bulkhead plates with hazard caution stripes, glowing hex energy lattice, hydraulic gauge arcs, and V-fin hands |
+
+### Minecraft Collection (5 Clocks)
+*Overworld day-night horology, Redstone Creeper engineering, Nether obsidian portals, Deepslate diamond mines, and the End*
+
+| Theme ID | Name | Description |
+| :--- | :--- | :--- |
+| `minecraft_clock` | **Minecraft Overworld Gold Clock** | Stepped gold-ingot pixel bezel, live rotating Day/Night sun-moon cycle dial, blocky oak & birch landscape, crafting blocks, and diamond sword hands |
+| `creeper_redstone` | **Creeper Redstone Circuit Watch** | Mossy emerald-ore stone bezel, 16x16 pixel Creeper camo mosaic, classic 8x8 Creeper face, live lit hour Redstone Lamps, TNT block, and battleaxe/blade hands |
+| `nether_portal` | **Nether Obsidian Portal Watch** | Netherrack & gold-ore bezel framing a swirling amethyst obsidian portal, floating Ghast, cyan soul lanterns, lava falls, and Blaze/Netherite hands |
+| `diamond_cave` | **Deepslate Diamond Mine Watch** | Ore-studded cobble & deepslate bezel with timber mineshaft torches, exposed diamond/emerald ores, amethyst geode cluster, minecart on rails, and diamond pickaxe hands |
+| `end_stronghold` | **End Stronghold Portal Watch** | Stronghold End Portal bezel socketed with 12 glowing Eyes of Ender, Ender Dragon silhouette, Purpur spire, End crystals, Enderman, and Purpur/End Rod hands |
 
 ### Luxury Haute Horlogerie (5 Clocks)
 *Fine mechanical complications, Grand Feu enamel, guilloché textures, and dive tools*
