@@ -1,0 +1,135 @@
+"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});const S=["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"];function m(o,e,r,d,n,s){const c=s*.866,k=s*.5;return{cx:d+(o-e)*c,cy:n+(o+e)*k-r*s}}function g(o,e,r,d,n,s,c="#1e293b",k=!1){const l=r*.866,f=r*.5,h=`${o.toFixed(1)},${(e-f).toFixed(1)} ${(o+l).toFixed(1)},${e.toFixed(1)} ${o.toFixed(1)},${(e+f).toFixed(1)} ${(o-l).toFixed(1)},${e.toFixed(1)}`,x=`${(o-l).toFixed(1)},${e.toFixed(1)} ${o.toFixed(1)},${(e+f).toFixed(1)} ${o.toFixed(1)},${(e+f+r).toFixed(1)} ${(o-l).toFixed(1)},${(e+r).toFixed(1)}`,w=`${o.toFixed(1)},${(e+f).toFixed(1)} ${(o+l).toFixed(1)},${e.toFixed(1)} ${(o+l).toFixed(1)},${(e+r).toFixed(1)} ${o.toFixed(1)},${(e+f+r).toFixed(1)}`;let u="";if(k){const $=r*.28,y=`${(o-l).toFixed(1)},${e.toFixed(1)} ${o.toFixed(1)},${(e+f).toFixed(1)} ${o.toFixed(1)},${(e+f+$).toFixed(1)} ${(o-l).toFixed(1)},${(e+$).toFixed(1)}`,F=`${o.toFixed(1)},${(e+f).toFixed(1)} ${(o+l).toFixed(1)},${e.toFixed(1)} ${(o+l).toFixed(1)},${(e+$).toFixed(1)} ${o.toFixed(1)},${(e+f+$).toFixed(1)}`;u=`<polygon points="${y}" fill="#22c55e"/><polygon points="${F}" fill="#16a34a"/>`}return`
+    <g>
+      <polygon points="${h}" fill="${d}" stroke="${c}" stroke-width="0.45" stroke-linejoin="round"/>
+      <polygon points="${x}" fill="${n}" stroke="${c}" stroke-width="0.45" stroke-linejoin="round"/>
+      <polygon points="${w}" fill="${s}" stroke="${c}" stroke-width="0.45" stroke-linejoin="round"/>
+      ${u}
+    </g>
+  `}function p(o,e,r,d){return`
+    <g opacity="0.92">
+      <rect x="${o}" y="${e}" width="${r}" height="${d}" rx="1.5" fill="#ffffff"/>
+      <rect x="${o+r*.18}" y="${e-d*.55}" width="${r*.58}" height="${d*.7}" rx="1.5" fill="#ffffff"/>
+      <rect x="${o+2}" y="${e+d*.68}" width="${r-4}" height="${d*.35}" rx="1" fill="#bae6fd"/>
+    </g>
+  `}const v={name:"isometric_voxel",description:"Skyblock Voxel Island floating 3D isometric cube terrain with shaded grass voxels, oak tree, floating lantern block, cascading cyan waterfall, and cobblestone bezel",defaultColors:{face:"#0284c7",dialBorder:"#94a3b8",hourTicks:"#38bdf8",minuteTicks:"#e2e8f0",numbers:"#f8fafc",hourHand:"#38bdf8",minuteHand:"#fde047",secondHand:"#f97316",accent:"#22d3ee",centerCap:"#64748b",subdialBg:"#0f172a"},renderDial(o,e,r){let d="";for(let t=0;t<24;t++){const i=t*15;d+=`
+        <g transform="rotate(${i} 150 150)">
+          <line x1="150" y1="2.5" x2="150" y2="18.5" stroke="#0f172a" stroke-width="1.3" opacity="0.72"/>
+          <line x1="151.2" y1="4" x2="151.2" y2="17" stroke="#cbd5e1" stroke-width="0.6" opacity="0.35"/>
+          <rect x="152.5" y="${t%2===0?"4.5":"11.5"}" width="11" height="4.5" rx="0.8" fill="#94a3b8" opacity="0.16"/>
+        </g>
+      `}const n=[];for(const[t,i]of[[1,1],[2,1],[1,2],[2,2]])n.push({ix:t,iy:i,iz:-2,kind:"stone"});for(let t=0;t<=3;t++)for(let i=0;i<=3;i++)t===0&&i===0||t===3&&i===3||t===0&&i===3||n.push({ix:t,iy:i,iz:-1,kind:(t+i)%2===0?"soil":"stone"});for(let t=0;t<=3;t++)for(let i=0;i<=3;i++){if(t===3&&i===3)continue;const a=t===2&&i===1||t===3&&i===1;n.push({ix:t,iy:i,iz:0,kind:a?"water":"grass"})}n.push({ix:0,iy:1,iz:1,kind:"grass"}),n.push({ix:0,iy:2,iz:1,kind:"trunk"}),n.push({ix:0,iy:2,iz:2,kind:"trunk"});for(const[t,i]of[[-1,2],[0,1],[0,2],[0,3],[1,2],[1,1],[-1,1]])n.push({ix:t,iy:i,iz:3,kind:"leaf"});n.push({ix:0,iy:2,iz:4,kind:"leaf"}),n.sort((t,i)=>t.ix+t.iy-(i.ix+i.iy)||t.iz-i.iz);const s=12.2,c=148,k=126;let l="";for(const t of n){const{cx:i,cy:a}=m(t.ix,t.iy,t.iz,c,k,s);t.kind==="grass"?l+=g(i,a,s,"#4ade80","#92400e","#78350f","#1c1917",!0):t.kind==="soil"?l+=g(i,a,s,"#a16207","#92400e","#78350f","#1c1917",!1):t.kind==="stone"?l+=g(i,a,s,"#94a3b8","#64748b","#475569","#1e293b",!1):t.kind==="water"?l+=g(i,a,s,"#67e8f9","#22d3ee","#06b6d4","#0e7490",!1):t.kind==="trunk"?l+=g(i,a,s,"#a16207","#78350f","#451a03","#1c1917",!1):l+=g(i,a,s,"#4ade80","#22c55e","#15803d","#064e3b",!1)}const f=m(3,1,0,c,k,s),h=f.cx+s*.35,x=f.cy+s*.45,w=`
+      <g>
+        <rect x="${(h-4).toFixed(1)}" y="${x.toFixed(1)}" width="9" height="44" fill="#06b6d4" stroke="#0891b2" stroke-width="0.6" opacity="0.9"/>
+        <rect x="${(h-2.5).toFixed(1)}" y="${(x+2).toFixed(1)}" width="3" height="40" fill="#67e8f9" opacity="0.85"/>
+        <rect x="${(h+1.5).toFixed(1)}" y="${(x+6).toFixed(1)}" width="2" height="34" fill="#cffafe" opacity="0.75"/>
+        <!-- Waterfall Foam Splash Blocks -->
+        <rect x="${(h-7).toFixed(1)}" y="${(x+40).toFixed(1)}" width="6" height="5" fill="#cffafe"/>
+        <rect x="${(h+2).toFixed(1)}" y="${(x+42).toFixed(1)}" width="5" height="4" fill="#ffffff"/>
+        <rect x="${(h-2).toFixed(1)}" y="${(x+44).toFixed(1)}" width="6" height="5" fill="#67e8f9"/>
+      </g>
+    `,u=`
+      <g>
+        <circle cx="204" cy="118" r="16" fill="#fbbf24" opacity="0.28" filter="url(#isometric_voxel_glow)"/>
+        <line x1="204" y1="101" x2="204" y2="107" stroke="#334155" stroke-width="1.2"/>
+        ${g(204,114,7.5,"#fef08a","#fbbf24","#f59e0b","#334155",!1)}
+        <rect x="197.5" y="106.5" width="13" height="2.4" fill="#334155" stroke="#0f172a" stroke-width="0.5"/>
+        <rect x="198.5" y="122" width="11" height="2.2" fill="#334155" stroke="#0f172a" stroke-width="0.5"/>
+      </g>
+    `;let $="";if(o.showTicks!==!1)for(let t=0;t<60;t++){const i=t*6;t%5===0?$+=`<polygon points="150,24.5 147.3,28.5 150,32.5 152.7,28.5" fill="${e.hourTicks}" stroke="#0f172a" stroke-width="0.6" transform="rotate(${i} 150 150)"/>`:$+=`<rect x="149" y="27" width="2" height="2.6" fill="${e.minuteTicks}" opacity="0.85" transform="rotate(${i} 150 150)"/>`}let y="";if(o.showNumbers!==!1){const t=o.showNumbers==="roman";for(let i=0;i<12;i++){const a=(i*30-90)*(Math.PI/180),b=150+109*Math.cos(a),_=150+109*Math.sin(a)+3.6,I=t?S[i]:String(i===0?12:i);y+=`<text x="${b.toFixed(1)}" y="${_.toFixed(1)}" text-anchor="middle" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="${t?"9":"10.5"}" font-weight="800" fill="${e.numbers}" stroke="#0f172a" stroke-width="2.2" paint-order="stroke">${I}</text>`}}const F=o.label||"SKYBLOCK VOXEL ISLAND";return`
+      <defs>
+        <clipPath id="isometric_voxel_dial_clip">
+          <circle cx="150" cy="150" r="127"/>
+        </clipPath>
+        <filter id="isometric_voxel_glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+          <feGaussianBlur stdDeviation="3.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="isometric_voxel_shadow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+          <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.7"/>
+        </filter>
+        <linearGradient id="isometric_voxel_stone_bezel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#94a3b8"/>
+          <stop offset="35%" stop-color="#475569"/>
+          <stop offset="70%" stop-color="#334155"/>
+          <stop offset="100%" stop-color="#64748b"/>
+        </linearGradient>
+        <linearGradient id="isometric_voxel_sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0369a1"/>
+          <stop offset="45%" stop-color="#0ea5e9"/>
+          <stop offset="82%" stop-color="#7dd3fc"/>
+          <stop offset="100%" stop-color="#e0f2fe"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Carved Cobblestone Dungeon Bezel -->
+      <circle cx="150" cy="150" r="148" fill="url(#isometric_voxel_stone_bezel)" stroke="#0f172a" stroke-width="2"/>
+      ${d}
+      <circle cx="150" cy="150" r="133" fill="${e.face}" stroke="${e.dialBorder}" stroke-width="2"/>
+      <circle cx="150" cy="150" r="128" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+
+      <!-- Clipped Isometric Skyblock World -->
+      <g clip-path="url(#isometric_voxel_dial_clip)">
+        <rect x="20" y="20" width="260" height="260" fill="url(#isometric_voxel_sky)"/>
+        <rect x="20" y="20" width="260" height="260" fill="${e.face}" opacity="0.22"/>
+
+        <!-- Upper Stepped Voxel Clouds -->
+        ${p(62,74,34,9)}
+        ${p(192,68,36,9)}
+
+        <!-- Isometric 3D Floating Skyblock Island + Waterfall + Lantern -->
+        ${l}
+        ${w}
+        ${u}
+
+        <!-- Soft Voxel Clouds Drifting Below the Island -->
+        ${p(54,194,42,11)}
+        ${p(196,198,44,11)}
+        ${p(112,208,68,12)}
+
+        <!-- Subtle Sky Rim Vignette for Crisp Numerals -->
+        <circle cx="150" cy="150" r="115" fill="none" stroke="#0c4a6e" stroke-width="20" opacity="0.28"/>
+      </g>
+
+      <!-- Rim, Ticks & Numerals -->
+      <circle cx="150" cy="150" r="127" fill="none" stroke="${e.dialBorder}" stroke-width="1.4"/>
+      <g class="ticks">${$}</g>
+      <g class="numerals">${y}</g>
+
+      <!-- Carved Dungeon Slate Plaque -->
+      <rect x="82" y="217" width="136" height="16" rx="2.5" fill="#1e293b" fill-opacity="0.92" stroke="${e.dialBorder}" stroke-width="1.2"/>
+      <text x="150" y="228" text-anchor="middle" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="7" font-weight="800" fill="#e0f2fe" letter-spacing="1">${F}</text>
+    `},renderHands(o,e,r){const d=o.showSeconds!==!1;return`
+      <!-- Pixel Diamond-Pickaxe Hour Hand -->
+      <g class="hand hour-hand" transform="rotate(${r.hourAngle} 150 150)" filter="url(#isometric_voxel_shadow)">
+        <rect x="148" y="84" width="4" height="72" fill="#92400e" stroke="#1c1917" stroke-width="0.8"/>
+        <rect x="146" y="80" width="8" height="7" fill="${e.hourHand}" stroke="#0f172a" stroke-width="0.8"/>
+        <polygon points="135,91 140,83 146,81 146,86 141,88 138,93" fill="${e.hourHand}" stroke="#0f172a" stroke-width="0.7"/>
+        <polygon points="165,91 160,83 154,81 154,86 159,88 162,93" fill="${e.hourHand}" stroke="#0f172a" stroke-width="0.7"/>
+        <rect x="148.5" y="81.5" width="3" height="4" fill="${e.accent}"/>
+        <rect x="137" y="88" width="3" height="3" fill="#ffffff" opacity="0.65"/>
+      </g>
+
+      <!-- Voxel Torch Minute Hand -->
+      <g class="hand minute-hand" transform="rotate(${r.minuteAngle} 150 150)" filter="url(#isometric_voxel_shadow)">
+        <rect x="147.8" y="54" width="4.4" height="104" fill="${e.minuteHand}" stroke="#1c1917" stroke-width="0.8"/>
+        <rect x="146" y="50" width="8" height="5" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
+        <rect x="145.5" y="40" width="9" height="10" fill="#f97316"/>
+        <rect x="147" y="36" width="6" height="8" fill="${e.accent}"/>
+        <rect x="148.5" y="33" width="3" height="7" fill="#fef08a"/>
+      </g>
+
+      ${d?`
+      <!-- Stepped Voxel Compass Pointer Second Hand -->
+      <g class="hand second-hand" transform="rotate(${r.secondAngle} 150 150)">
+        <rect x="149" y="31" width="2" height="145" fill="${e.secondHand}"/>
+        <polygon points="150,25 147,32 153,32" fill="${e.secondHand}" stroke="#0f172a" stroke-width="0.5"/>
+        <rect x="147" y="169" width="6" height="6" fill="${e.accent}" stroke="#0f172a" stroke-width="0.6"/>
+      </g>
+      `:""}
+
+      <!-- Isometric Cube Center Cap -->
+      ${g(150,148,7,e.accent,e.centerCap,"#334155","#0f172a",!1)}
+    `}};exports.isometric_voxelTheme=v;

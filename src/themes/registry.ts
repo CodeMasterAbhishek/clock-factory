@@ -1,8 +1,8 @@
 import { ClockThemeRenderer } from '../types';
-import { swissTheme } from './swiss';
+import { indiaTheme } from './india';
 
 export const builtInThemes: Record<string, ClockThemeRenderer> = {
-  swiss: swissTheme
+  india: indiaTheme
 };
 
 const customThemes: Record<string, ClockThemeRenderer> = Object.create(null);
@@ -16,9 +16,9 @@ export function registerBuiltInThemes(themes: Record<string, ClockThemeRenderer>
 }
 
 export function getTheme(themeName?: string): ClockThemeRenderer {
-  const name = typeof themeName === 'string' ? themeName.toLowerCase().trim() : 'swiss';
+  const name = typeof themeName === 'string' ? themeName.toLowerCase().trim() : 'india';
   if (!name) {
-    return swissTheme;
+    return indiaTheme;
   }
   if (hasOwnTheme(customThemes, name)) {
     return customThemes[name];
@@ -31,7 +31,7 @@ export function getTheme(themeName?: string): ClockThemeRenderer {
   const alt2 = name.replace(/_/g, '-');
   if (hasOwnTheme(builtInThemes, alt2)) return builtInThemes[alt2];
 
-  return swissTheme;
+  return indiaTheme;
 }
 
 export function registerTheme(theme: ClockThemeRenderer): void {

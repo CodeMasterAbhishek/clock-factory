@@ -158,7 +158,7 @@ export class AnalogClock extends BaseHTMLElement {
     }
 
     return {
-      theme: this.getAttribute('theme') || 'diver',
+      theme: this.getAttribute('theme') || 'india',
       timezone: this.getAttribute('timezone') || undefined,
       smooth: this.parseBoolAttr('smooth', true),
       size: this.getAttribute('size') || undefined,

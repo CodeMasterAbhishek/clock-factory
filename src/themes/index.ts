@@ -7,336 +7,234 @@ import {
   getAvailableThemes
 } from './registry';
 
-import { alienTheme } from './alien';
+import { abyssal_diverTheme } from './abyssal_diver';
+import { alpine_compassTheme } from './alpine_compass';
+import { angkor_watTheme } from './angkor_wat';
+import { arcade_cabinetTheme } from './arcade_cabinet';
 import { argentinaTheme } from './argentina';
-import { audemars_piguet_royal_oakTheme } from './audemars_piguet_royal_oak';
-import { auroraTheme } from './aurora';
-import { aurora_tromsoTheme } from './aurora_tromso';
+import { aurora_fjordTheme } from './aurora_fjord';
 import { australiaTheme } from './australia';
-import { autumnTheme } from './autumn';
-import { autumn_forestTheme } from './autumn_forest';
-import { bamboo_zenTheme } from './bamboo_zen';
-import { baseball_diamondTheme } from './baseball_diamond';
-import { basketballTheme } from './basketball';
-import { bonsaiTheme } from './bonsai';
-import { boxing_ringTheme } from './boxing_ring';
+import { aviation_altimeterTheme } from './aviation_altimeter';
+import { black_holeTheme } from './black_hole';
+import { boba_pandaTheme } from './boba_panda';
 import { brazilTheme } from './brazil';
-import { breitling_navitimerTheme } from './breitling_navitimer';
-import { cactusTheme } from './cactus';
 import { canadaTheme } from './canada';
-import { cartier_santosTheme } from './cartier_santos';
 import { cherry_blossomTheme } from './cherry_blossom';
-import { chronographTheme } from './chronograph';
-import { coral_reefTheme } from './coral_reef';
-import { cottagecoreTheme } from './cottagecore';
-import { cricket_stadiumTheme } from './cricket_stadium';
-import { crystal_caveTheme } from './crystal_cave';
-import { cyberdeckTheme } from './cyberdeck';
-import { cyberpunkTheme } from './cyberpunk';
-import { cyberpunk2077Theme } from './cyberpunk2077';
-import { cycling_velodromeTheme } from './cycling_velodrome';
-import { dandelionTheme } from './dandelion';
-import { desert_dunesTheme } from './desert_dunes';
-import { diverTheme } from './diver';
-import { earth_planetTheme } from './earth_planet';
+import { chichen_itzaTheme } from './chichen_itza';
+import { chrono_reactorTheme } from './chrono_reactor';
+import { chronograph_pandaTheme } from './chronograph_panda';
+import { colosseumTheme } from './colosseum';
+import { coral_lagoonTheme } from './coral_lagoon';
+import { cyber_terminalTheme } from './cyber_terminal';
+import { earth_orbitTheme } from './earth_orbit';
 import { egyptTheme } from './egypt';
-import { eiffel_towerTheme } from './eiffel_tower';
-import { firefly_meadowTheme } from './firefly_meadow';
-import { football_soccerTheme } from './football_soccer';
-import { forestTheme } from './forest';
-import { formula1_racingTheme } from './formula1_racing';
+import { fantasy_grimoireTheme } from './fantasy_grimoire';
 import { franceTheme } from './france';
-import { fujiTheme } from './fuji';
-import { galaxyTheme } from './galaxy';
-import { geodeTheme } from './geode';
 import { germanyTheme } from './germany';
-import { glacier_fjordTheme } from './glacier_fjord';
-import { golf_linksTheme } from './golf_links';
-import { grand_canyonTheme } from './grand_canyon';
+import { great_wallTheme } from './great_wall';
 import { greeceTheme } from './greece';
-import { gshockTheme } from './gshock';
-import { hiveTheme } from './hive';
-import { holoTheme } from './holo';
+import { guilloche_emeraldTheme } from './guilloche_emerald';
 import { indiaTheme } from './india';
 import { indonesiaTheme } from './indonesia';
+import { isometric_voxelTheme } from './isometric_voxel';
 import { israelTheme } from './israel';
 import { italyTheme } from './italy';
-import { iwc_portugieserTheme } from './iwc_portugieser';
 import { japanTheme } from './japan';
-import { jupiter_planetTheme } from './jupiter_planet';
-import { kawaiiTheme } from './kawaii';
-import { lotusTheme } from './lotus';
-import { luxuryTheme } from './luxury';
-import { machu_picchuTheme } from './machu_picchu';
-import { maldivesTheme } from './maldives';
-import { marioTheme } from './mario';
-import { mars_planetTheme } from './mars_planet';
-import { matrixTheme } from './matrix';
-import { mechaTheme } from './mecha';
-import { mercury_planetTheme } from './mercury_planet';
+import { matcha_catTheme } from './matcha_cat';
+import { mecha_cockpitTheme } from './mecha_cockpit';
 import { mexicoTheme } from './mexico';
-import { monarch_migrationTheme } from './monarch_migration';
-import { monsteraTheme } from './monstera';
-import { moon_lunarTheme } from './moon_lunar';
-import { mountain_sunriseTheme } from './mountain_sunrise';
-import { mushroomTheme } from './mushroom';
-import { neptune_planetTheme } from './neptune_planet';
+import { monarch_meadowTheme } from './monarch_meadow';
+import { moon_bunnyTheme } from './moon_bunny';
+import { moonphase_ivoryTheme } from './moonphase_ivory';
+import { mushroom_cottageTheme } from './mushroom_cottage';
+import { nebula_pillarsTheme } from './nebula_pillars';
 import { netherlandsTheme } from './netherlands';
 import { newZealandTheme } from './newZealand';
 import { norwayTheme } from './norway';
-import { oceanTheme } from './ocean';
-import { ocean_bioluminescenceTheme } from './ocean_bioluminescence';
-import { omega_speedmasterTheme } from './omega_speedmaster';
-import { owlTheme } from './owl';
-import { patek_philippe_nautilusTheme } from './patek_philippe_nautilus';
-import { penguinTheme } from './penguin';
-import { pilotTheme } from './pilot';
-import { pokemonTheme } from './pokemon';
-import { pyramidsTheme } from './pyramids';
-import { quantumTheme } from './quantum';
-import { racingTheme } from './racing';
-import { radarTheme } from './radar';
-import { rainforest_canopyTheme } from './rainforest_canopy';
-import { rolex_daytonaTheme } from './rolex_daytona';
-import { rolex_submarinerTheme } from './rolex_submariner';
+import { orbital_hudTheme } from './orbital_hud';
+import { petraTheme } from './petra';
+import { pixel_questTheme } from './pixel_quest';
+import { quantum_astrolabeTheme } from './quantum_astrolabe';
+import { redwood_mistTheme } from './redwood_mist';
+import { regatta_yachtTheme } from './regatta_yacht';
 import { russiaTheme } from './russia';
-import { santoriniTheme } from './santorini';
-import { saturn_planetTheme } from './saturn_planet';
-import { scuba_divingTheme } from './scuba_diving';
+import { saturn_ringsTheme } from './saturn_rings';
 import { singaporeTheme } from './singapore';
-import { skateboarding_streetTheme } from './skateboarding_street';
-import { snowboarding_winterTheme } from './snowboarding_winter';
+import { sleepy_owlTheme } from './sleepy_owl';
 import { southAfricaTheme } from './southAfrica';
 import { southKoreaTheme } from './southKorea';
 import { spainTheme } from './spain';
-import { starshipTheme } from './starship';
-import { sunTheme } from './sun';
-import { sun_fusionTheme } from './sun_fusion';
-import { sunflowerTheme } from './sunflower';
-import { surfing_pipelineTheme } from './surfing_pipeline';
+import { stadium_pitchTheme } from './stadium_pitch';
+import { sun_coronaTheme } from './sun_corona';
 import { swedenTheme } from './sweden';
-import { swissTheme } from './swiss';
 import { switzerlandTheme } from './switzerland';
-import { synthwaveTheme } from './synthwave';
-import { tag_heuer_monacoTheme } from './tag_heuer_monaco';
-import { taj_mahalTheme } from './taj_mahal';
-import { tennis_slamTheme } from './tennis_slam';
-import { terrariumTheme } from './terrarium';
+import { synth_horizonTheme } from './synth_horizon';
+import { telemetry_tachTheme } from './telemetry_tach';
 import { thailandTheme } from './thailand';
-import { thunderstorm_cloudTheme } from './thunderstorm_cloud';
-import { timemachineTheme } from './timemachine';
-import { titan_edgeTheme } from './titan_edge';
-import { tree_ringsTheme } from './tree_rings';
-import { triathlonTheme } from './triathlon';
+import { tourbillon_skeletonTheme } from './tourbillon_skeleton';
 import { uaeTheme } from './uae';
 import { ukTheme } from './uk';
-import { uranus_planetTheme } from './uranus_planet';
 import { usaTheme } from './usa';
-import { veniceTheme } from './venice';
-import { venus_planetTheme } from './venus_planet';
 import { vietnamTheme } from './vietnam';
-import { vintageTheme } from './vintage';
-import { volcanoTheme } from './volcano';
-import { warpTheme } from './warp';
-import { waterfallTheme } from './waterfall';
 
 const allBuiltInThemes: Record<string, ClockThemeRenderer> = {
-  'alien': alienTheme,
+  'abyssal_diver': abyssal_diverTheme,
+  'abyssal-diver': abyssal_diverTheme,
+  'abyssal diver': abyssal_diverTheme,
+  'alpine_compass': alpine_compassTheme,
+  'alpine-compass': alpine_compassTheme,
+  'alpine compass': alpine_compassTheme,
+  'angkor_wat': angkor_watTheme,
+  'angkor-wat': angkor_watTheme,
+  'angkor wat': angkor_watTheme,
+  'arcade_cabinet': arcade_cabinetTheme,
+  'arcade-cabinet': arcade_cabinetTheme,
+  'arcade cabinet': arcade_cabinetTheme,
   'argentina': argentinaTheme,
-  'audemars_piguet_royal_oak': audemars_piguet_royal_oakTheme,
-  'audemars-piguet-royal-oak': audemars_piguet_royal_oakTheme,
-  'audemars piguet royal oak': audemars_piguet_royal_oakTheme,
-  'aurora': auroraTheme,
-  'aurora_tromso': aurora_tromsoTheme,
-  'aurora-tromso': aurora_tromsoTheme,
+  'aurora_fjord': aurora_fjordTheme,
+  'aurora-fjord': aurora_fjordTheme,
+  'aurora fjord': aurora_fjordTheme,
   'australia': australiaTheme,
-  'autumn': autumnTheme,
-  'autumn_forest': autumn_forestTheme,
-  'autumn-forest': autumn_forestTheme,
-  'bamboo_zen': bamboo_zenTheme,
-  'bamboo-zen': bamboo_zenTheme,
-  'baseball_diamond': baseball_diamondTheme,
-  'baseball-diamond': baseball_diamondTheme,
-  'basketball': basketballTheme,
-  'bonsai': bonsaiTheme,
-  'boxing_ring': boxing_ringTheme,
-  'boxing-ring': boxing_ringTheme,
+  'aviation_altimeter': aviation_altimeterTheme,
+  'aviation-altimeter': aviation_altimeterTheme,
+  'aviation altimeter': aviation_altimeterTheme,
+  'black_hole': black_holeTheme,
+  'black-hole': black_holeTheme,
+  'black hole': black_holeTheme,
+  'boba_panda': boba_pandaTheme,
+  'boba-panda': boba_pandaTheme,
+  'boba panda': boba_pandaTheme,
   'brazil': brazilTheme,
-  'breitling_navitimer': breitling_navitimerTheme,
-  'breitling-navitimer': breitling_navitimerTheme,
-  'breitling navitimer': breitling_navitimerTheme,
-  'cactus': cactusTheme,
   'canada': canadaTheme,
-  'cartier_santos': cartier_santosTheme,
-  'cartier-santos': cartier_santosTheme,
-  'cartier santos': cartier_santosTheme,
   'cherry_blossom': cherry_blossomTheme,
   'cherry-blossom': cherry_blossomTheme,
-  'chronograph': chronographTheme,
-  'coral_reef': coral_reefTheme,
-  'coral-reef': coral_reefTheme,
-  'cottagecore': cottagecoreTheme,
-  'cricket_stadium': cricket_stadiumTheme,
-  'cricket-stadium': cricket_stadiumTheme,
-  'crystal_cave': crystal_caveTheme,
-  'crystal-cave': crystal_caveTheme,
-  'cyberdeck': cyberdeckTheme,
-  'cyberpunk': cyberpunkTheme,
-  'cyberpunk2077': cyberpunk2077Theme,
-  'cycling_velodrome': cycling_velodromeTheme,
-  'cycling-velodrome': cycling_velodromeTheme,
-  'dandelion': dandelionTheme,
-  'desert_dunes': desert_dunesTheme,
-  'desert-dunes': desert_dunesTheme,
-  'diver': diverTheme,
-  'earth_planet': earth_planetTheme,
-  'earth-planet': earth_planetTheme,
+  'cherry blossom': cherry_blossomTheme,
+  'chichen_itza': chichen_itzaTheme,
+  'chichen-itza': chichen_itzaTheme,
+  'chichen itza': chichen_itzaTheme,
+  'chrono_reactor': chrono_reactorTheme,
+  'chrono-reactor': chrono_reactorTheme,
+  'chrono reactor': chrono_reactorTheme,
+  'chronograph_panda': chronograph_pandaTheme,
+  'chronograph-panda': chronograph_pandaTheme,
+  'chronograph panda': chronograph_pandaTheme,
+  'colosseum': colosseumTheme,
+  'coral_lagoon': coral_lagoonTheme,
+  'coral-lagoon': coral_lagoonTheme,
+  'coral lagoon': coral_lagoonTheme,
+  'cyber_terminal': cyber_terminalTheme,
+  'cyber-terminal': cyber_terminalTheme,
+  'cyber terminal': cyber_terminalTheme,
+  'earth_orbit': earth_orbitTheme,
+  'earth-orbit': earth_orbitTheme,
+  'earth orbit': earth_orbitTheme,
   'egypt': egyptTheme,
-  'eiffel_tower': eiffel_towerTheme,
-  'eiffel-tower': eiffel_towerTheme,
-  'firefly_meadow': firefly_meadowTheme,
-  'firefly-meadow': firefly_meadowTheme,
-  'football_soccer': football_soccerTheme,
-  'football-soccer': football_soccerTheme,
-  'forest': forestTheme,
-  'formula1_racing': formula1_racingTheme,
-  'formula1-racing': formula1_racingTheme,
+  'fantasy_grimoire': fantasy_grimoireTheme,
+  'fantasy-grimoire': fantasy_grimoireTheme,
+  'fantasy grimoire': fantasy_grimoireTheme,
   'france': franceTheme,
-  'fuji': fujiTheme,
-  'galaxy': galaxyTheme,
-  'geode': geodeTheme,
   'germany': germanyTheme,
-  'glacier_fjord': glacier_fjordTheme,
-  'glacier-fjord': glacier_fjordTheme,
-  'golf_links': golf_linksTheme,
-  'golf-links': golf_linksTheme,
-  'grand_canyon': grand_canyonTheme,
-  'grand-canyon': grand_canyonTheme,
+  'great_wall': great_wallTheme,
+  'great-wall': great_wallTheme,
+  'great wall': great_wallTheme,
   'greece': greeceTheme,
-  'gshock': gshockTheme,
-  'hive': hiveTheme,
-  'holo': holoTheme,
+  'guilloche_emerald': guilloche_emeraldTheme,
+  'guilloche-emerald': guilloche_emeraldTheme,
+  'guilloche emerald': guilloche_emeraldTheme,
   'india': indiaTheme,
   'indonesia': indonesiaTheme,
+  'isometric_voxel': isometric_voxelTheme,
+  'isometric-voxel': isometric_voxelTheme,
+  'isometric voxel': isometric_voxelTheme,
   'israel': israelTheme,
   'italy': italyTheme,
-  'iwc_portugieser': iwc_portugieserTheme,
-  'iwc-portugieser': iwc_portugieserTheme,
-  'iwc portugieser': iwc_portugieserTheme,
   'japan': japanTheme,
-  'jupiter_planet': jupiter_planetTheme,
-  'jupiter-planet': jupiter_planetTheme,
-  'kawaii': kawaiiTheme,
-  'lotus': lotusTheme,
-  'luxury': luxuryTheme,
-  'machu_picchu': machu_picchuTheme,
-  'machu-picchu': machu_picchuTheme,
-  'maldives': maldivesTheme,
-  'mario': marioTheme,
-  'mars_planet': mars_planetTheme,
-  'mars-planet': mars_planetTheme,
-  'matrix': matrixTheme,
-  'mecha': mechaTheme,
-  'mercury_planet': mercury_planetTheme,
-  'mercury-planet': mercury_planetTheme,
+  'matcha_cat': matcha_catTheme,
+  'matcha-cat': matcha_catTheme,
+  'matcha cat': matcha_catTheme,
+  'mecha_cockpit': mecha_cockpitTheme,
+  'mecha-cockpit': mecha_cockpitTheme,
+  'mecha cockpit': mecha_cockpitTheme,
   'mexico': mexicoTheme,
-  'monarch_migration': monarch_migrationTheme,
-  'monarch-migration': monarch_migrationTheme,
-  'monstera': monsteraTheme,
-  'moon_lunar': moon_lunarTheme,
-  'moon-lunar': moon_lunarTheme,
-  'mountain_sunrise': mountain_sunriseTheme,
-  'mountain-sunrise': mountain_sunriseTheme,
-  'mushroom': mushroomTheme,
-  'neptune_planet': neptune_planetTheme,
-  'neptune-planet': neptune_planetTheme,
+  'monarch_meadow': monarch_meadowTheme,
+  'monarch-meadow': monarch_meadowTheme,
+  'monarch meadow': monarch_meadowTheme,
+  'moon_bunny': moon_bunnyTheme,
+  'moon-bunny': moon_bunnyTheme,
+  'moon bunny': moon_bunnyTheme,
+  'moonphase_ivory': moonphase_ivoryTheme,
+  'moonphase-ivory': moonphase_ivoryTheme,
+  'moonphase ivory': moonphase_ivoryTheme,
+  'mushroom_cottage': mushroom_cottageTheme,
+  'mushroom-cottage': mushroom_cottageTheme,
+  'mushroom cottage': mushroom_cottageTheme,
+  'nebula_pillars': nebula_pillarsTheme,
+  'nebula-pillars': nebula_pillarsTheme,
+  'nebula pillars': nebula_pillarsTheme,
   'netherlands': netherlandsTheme,
   'newZealand': newZealandTheme,
+  'newzealand': newZealandTheme,
+  'new_zealand': newZealandTheme,
   'new-zealand': newZealandTheme,
+  'new zealand': newZealandTheme,
   'norway': norwayTheme,
-  'ocean': oceanTheme,
-  'ocean_bioluminescence': ocean_bioluminescenceTheme,
-  'ocean-bioluminescence': ocean_bioluminescenceTheme,
-  'omega_speedmaster': omega_speedmasterTheme,
-  'omega-speedmaster': omega_speedmasterTheme,
-  'omega speedmaster': omega_speedmasterTheme,
-  'owl': owlTheme,
-  'patek_philippe_nautilus': patek_philippe_nautilusTheme,
-  'patek-philippe-nautilus': patek_philippe_nautilusTheme,
-  'patek philippe nautilus': patek_philippe_nautilusTheme,
-  'penguin': penguinTheme,
-  'pilot': pilotTheme,
-  'pokemon': pokemonTheme,
-  'pyramids': pyramidsTheme,
-  'quantum': quantumTheme,
-  'racing': racingTheme,
-  'radar': radarTheme,
-  'rainforest_canopy': rainforest_canopyTheme,
-  'rainforest-canopy': rainforest_canopyTheme,
-  'rolex_daytona': rolex_daytonaTheme,
-  'rolex-daytona': rolex_daytonaTheme,
-  'rolex daytona': rolex_daytonaTheme,
-  'rolex_submariner': rolex_submarinerTheme,
-  'rolex-submariner': rolex_submarinerTheme,
-  'rolex submariner': rolex_submarinerTheme,
+  'orbital_hud': orbital_hudTheme,
+  'orbital-hud': orbital_hudTheme,
+  'orbital hud': orbital_hudTheme,
+  'petra': petraTheme,
+  'pixel_quest': pixel_questTheme,
+  'pixel-quest': pixel_questTheme,
+  'pixel quest': pixel_questTheme,
+  'quantum_astrolabe': quantum_astrolabeTheme,
+  'quantum-astrolabe': quantum_astrolabeTheme,
+  'quantum astrolabe': quantum_astrolabeTheme,
+  'redwood_mist': redwood_mistTheme,
+  'redwood-mist': redwood_mistTheme,
+  'redwood mist': redwood_mistTheme,
+  'regatta_yacht': regatta_yachtTheme,
+  'regatta-yacht': regatta_yachtTheme,
+  'regatta yacht': regatta_yachtTheme,
   'russia': russiaTheme,
-  'santorini': santoriniTheme,
-  'saturn_planet': saturn_planetTheme,
-  'saturn-planet': saturn_planetTheme,
-  'scuba_diving': scuba_divingTheme,
-  'scuba-diving': scuba_divingTheme,
+  'saturn_rings': saturn_ringsTheme,
+  'saturn-rings': saturn_ringsTheme,
+  'saturn rings': saturn_ringsTheme,
   'singapore': singaporeTheme,
-  'skateboarding_street': skateboarding_streetTheme,
-  'skateboarding-street': skateboarding_streetTheme,
-  'snowboarding_winter': snowboarding_winterTheme,
-  'snowboarding-winter': snowboarding_winterTheme,
+  'sleepy_owl': sleepy_owlTheme,
+  'sleepy-owl': sleepy_owlTheme,
+  'sleepy owl': sleepy_owlTheme,
   'southAfrica': southAfricaTheme,
+  'southafrica': southAfricaTheme,
+  'south_africa': southAfricaTheme,
   'south-africa': southAfricaTheme,
+  'south africa': southAfricaTheme,
   'southKorea': southKoreaTheme,
+  'southkorea': southKoreaTheme,
+  'south_korea': southKoreaTheme,
   'south-korea': southKoreaTheme,
+  'south korea': southKoreaTheme,
   'spain': spainTheme,
-  'starship': starshipTheme,
-  'sun': sunTheme,
-  'sun_fusion': sun_fusionTheme,
-  'sun-fusion': sun_fusionTheme,
-  'sunflower': sunflowerTheme,
-  'surfing_pipeline': surfing_pipelineTheme,
-  'surfing-pipeline': surfing_pipelineTheme,
+  'stadium_pitch': stadium_pitchTheme,
+  'stadium-pitch': stadium_pitchTheme,
+  'stadium pitch': stadium_pitchTheme,
+  'sun_corona': sun_coronaTheme,
+  'sun-corona': sun_coronaTheme,
+  'sun corona': sun_coronaTheme,
   'sweden': swedenTheme,
-  'swiss': swissTheme,
   'switzerland': switzerlandTheme,
-  'synthwave': synthwaveTheme,
-  'tag_heuer_monaco': tag_heuer_monacoTheme,
-  'tag-heuer-monaco': tag_heuer_monacoTheme,
-  'tag heuer monaco': tag_heuer_monacoTheme,
-  'taj_mahal': taj_mahalTheme,
-  'taj-mahal': taj_mahalTheme,
-  'tennis_slam': tennis_slamTheme,
-  'tennis-slam': tennis_slamTheme,
-  'terrarium': terrariumTheme,
+  'synth_horizon': synth_horizonTheme,
+  'synth-horizon': synth_horizonTheme,
+  'synth horizon': synth_horizonTheme,
+  'telemetry_tach': telemetry_tachTheme,
+  'telemetry-tach': telemetry_tachTheme,
+  'telemetry tach': telemetry_tachTheme,
   'thailand': thailandTheme,
-  'thunderstorm_cloud': thunderstorm_cloudTheme,
-  'thunderstorm-cloud': thunderstorm_cloudTheme,
-  'timemachine': timemachineTheme,
-  'titan_edge': titan_edgeTheme,
-  'titan-edge': titan_edgeTheme,
-  'titan edge': titan_edgeTheme,
-  'tree_rings': tree_ringsTheme,
-  'tree-rings': tree_ringsTheme,
-  'triathlon': triathlonTheme,
+  'tourbillon_skeleton': tourbillon_skeletonTheme,
+  'tourbillon-skeleton': tourbillon_skeletonTheme,
+  'tourbillon skeleton': tourbillon_skeletonTheme,
   'uae': uaeTheme,
   'uk': ukTheme,
-  'uranus_planet': uranus_planetTheme,
-  'uranus-planet': uranus_planetTheme,
   'usa': usaTheme,
-  'venice': veniceTheme,
-  'venus_planet': venus_planetTheme,
-  'venus-planet': venus_planetTheme,
   'vietnam': vietnamTheme,
-  'vintage': vintageTheme,
-  'volcano': volcanoTheme,
-  'warp': warpTheme,
-  'waterfall': waterfallTheme,
 };
 
 registerBuiltInThemes(allBuiltInThemes);
@@ -349,136 +247,73 @@ export {
 };
 
 export {
-  alienTheme,
+  abyssal_diverTheme,
+  alpine_compassTheme,
+  angkor_watTheme,
+  arcade_cabinetTheme,
   argentinaTheme,
-  audemars_piguet_royal_oakTheme,
-  auroraTheme,
-  aurora_tromsoTheme,
+  aurora_fjordTheme,
   australiaTheme,
-  autumnTheme,
-  autumn_forestTheme,
-  bamboo_zenTheme,
-  baseball_diamondTheme,
-  basketballTheme,
-  bonsaiTheme,
-  boxing_ringTheme,
+  aviation_altimeterTheme,
+  black_holeTheme,
+  boba_pandaTheme,
   brazilTheme,
-  breitling_navitimerTheme,
-  cactusTheme,
   canadaTheme,
-  cartier_santosTheme,
   cherry_blossomTheme,
-  chronographTheme,
-  coral_reefTheme,
-  cottagecoreTheme,
-  cricket_stadiumTheme,
-  crystal_caveTheme,
-  cyberdeckTheme,
-  cyberpunkTheme,
-  cyberpunk2077Theme,
-  cycling_velodromeTheme,
-  dandelionTheme,
-  desert_dunesTheme,
-  diverTheme,
-  earth_planetTheme,
+  chichen_itzaTheme,
+  chrono_reactorTheme,
+  chronograph_pandaTheme,
+  colosseumTheme,
+  coral_lagoonTheme,
+  cyber_terminalTheme,
+  earth_orbitTheme,
   egyptTheme,
-  eiffel_towerTheme,
-  firefly_meadowTheme,
-  football_soccerTheme,
-  forestTheme,
-  formula1_racingTheme,
+  fantasy_grimoireTheme,
   franceTheme,
-  fujiTheme,
-  galaxyTheme,
-  geodeTheme,
   germanyTheme,
-  glacier_fjordTheme,
-  golf_linksTheme,
-  grand_canyonTheme,
+  great_wallTheme,
   greeceTheme,
-  gshockTheme,
-  hiveTheme,
-  holoTheme,
+  guilloche_emeraldTheme,
   indiaTheme,
   indonesiaTheme,
+  isometric_voxelTheme,
   israelTheme,
   italyTheme,
-  iwc_portugieserTheme,
   japanTheme,
-  jupiter_planetTheme,
-  kawaiiTheme,
-  lotusTheme,
-  luxuryTheme,
-  machu_picchuTheme,
-  maldivesTheme,
-  marioTheme,
-  mars_planetTheme,
-  matrixTheme,
-  mechaTheme,
-  mercury_planetTheme,
+  matcha_catTheme,
+  mecha_cockpitTheme,
   mexicoTheme,
-  monarch_migrationTheme,
-  monsteraTheme,
-  moon_lunarTheme,
-  mountain_sunriseTheme,
-  mushroomTheme,
-  neptune_planetTheme,
+  monarch_meadowTheme,
+  moon_bunnyTheme,
+  moonphase_ivoryTheme,
+  mushroom_cottageTheme,
+  nebula_pillarsTheme,
   netherlandsTheme,
   newZealandTheme,
   norwayTheme,
-  oceanTheme,
-  ocean_bioluminescenceTheme,
-  omega_speedmasterTheme,
-  owlTheme,
-  patek_philippe_nautilusTheme,
-  penguinTheme,
-  pilotTheme,
-  pokemonTheme,
-  pyramidsTheme,
-  quantumTheme,
-  racingTheme,
-  radarTheme,
-  rainforest_canopyTheme,
-  rolex_daytonaTheme,
-  rolex_submarinerTheme,
+  orbital_hudTheme,
+  petraTheme,
+  pixel_questTheme,
+  quantum_astrolabeTheme,
+  redwood_mistTheme,
+  regatta_yachtTheme,
   russiaTheme,
-  santoriniTheme,
-  saturn_planetTheme,
-  scuba_divingTheme,
+  saturn_ringsTheme,
   singaporeTheme,
-  skateboarding_streetTheme,
-  snowboarding_winterTheme,
+  sleepy_owlTheme,
   southAfricaTheme,
   southKoreaTheme,
   spainTheme,
-  starshipTheme,
-  sunTheme,
-  sun_fusionTheme,
-  sunflowerTheme,
-  surfing_pipelineTheme,
+  stadium_pitchTheme,
+  sun_coronaTheme,
   swedenTheme,
-  swissTheme,
   switzerlandTheme,
-  synthwaveTheme,
-  tag_heuer_monacoTheme,
-  taj_mahalTheme,
-  tennis_slamTheme,
-  terrariumTheme,
+  synth_horizonTheme,
+  telemetry_tachTheme,
   thailandTheme,
-  thunderstorm_cloudTheme,
-  timemachineTheme,
-  titan_edgeTheme,
-  tree_ringsTheme,
-  triathlonTheme,
+  tourbillon_skeletonTheme,
   uaeTheme,
   ukTheme,
-  uranus_planetTheme,
   usaTheme,
-  veniceTheme,
-  venus_planetTheme,
   vietnamTheme,
-  vintageTheme,
-  volcanoTheme,
-  warpTheme,
-  waterfallTheme,
 };

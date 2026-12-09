@@ -66,7 +66,7 @@ test('AnalogClock component exposes documented methods, attributes, CSS validati
 
   const clock = new AnalogClock();
   clock.setAttribute('size', '100px; background: url(https://evil.example)');
-  clock.setAttribute('theme', 'earth_planet');
+  clock.setAttribute('theme', 'switzerland');
   clock.setAttribute('show-numbers', 'roman');
   clock.setAttribute('label', 'CUSTOM');
   assert.equal(clock.dialLayer.innerHTMLSets, 0);
@@ -81,9 +81,9 @@ test('AnalogClock component exposes documented methods, attributes, CSS validati
   assert.equal(clock.dialLayer.innerHTMLSets, 1);
 
   assert.equal(typeof clock.getTime().hourAngle, 'number');
-  clock.setTheme('cyberpunk');
-  assert.equal(clock.getAttribute('theme'), 'cyberpunk');
-  assert.equal(clock.styleTag.textContent.includes('drop-shadow'), true);
+  clock.setTheme('japan');
+  assert.equal(clock.getAttribute('theme'), 'japan');
+  assert.equal(clock.dialLayer.innerHTMLSets, 2);
   clock.setTimezone('Asia/Tokyo');
   assert.equal(clock.getAttribute('timezone'), 'Asia/Tokyo');
   clock.disconnectedCallback();
