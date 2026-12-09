@@ -15,8 +15,14 @@ const NEW_THEMES = [
   'orbital_hud', 'synth_horizon', 'chrono_reactor', 'quantum_astrolabe', 'cyber_terminal',
   // Cute (5)
   'sleepy_owl', 'matcha_cat', 'moon_bunny', 'mushroom_cottage', 'boba_panda',
-  // Gaming (5)
+  // Gaming (35)
   'pixel_quest', 'arcade_cabinet', 'fantasy_grimoire', 'isometric_voxel', 'mecha_cockpit',
+  'pocket_handheld', 'cartridge_synth', 'space_shmup', 'brick_puzzle', 'pinball_chrome',
+  'souls_bonfire', 'dragon_hoard', 'polyhedral_dice', 'alchemy_potion', 'tavern_hearth',
+  'cyber_netrunner', 'tactical_radar', 'extraction_airlock', 'holo_chess', 'chrono_portal',
+  'drift_touge', 'flight_horizon', 'pirate_galleon', 'steampunk_airship', 'samurai_dojo',
+  'abandoned_asylum', 'deep_submersible', 'zombie_bunker', 'frostpunk_generator', 'astro_lander',
+  'cozy_farmstead', 'rhythm_neon', 'grandmaster_chess', 'arena_fighter', 'tarot_arcana',
   // Luxury (5)
   'tourbillon_skeleton', 'moonphase_ivory', 'chronograph_panda', 'abyssal_diver', 'guilloche_emerald',
   // Sport (5)
@@ -79,6 +85,10 @@ test('getTheme and registerTheme resist prototype property lookups and poisoning
   assert.equal(getTheme('cherry blossom').name, 'cherry_blossom');
   assert.equal(getTheme('tourbillon-skeleton').name, 'tourbillon_skeleton');
   assert.equal(getTheme('alpine-compass').name, 'alpine_compass');
+  assert.equal(getTheme('pocket-handheld').name, 'pocket_handheld');
+  assert.equal(getTheme('souls bonfire').name, 'souls_bonfire');
+  assert.equal(getTheme('chrono-portal').name, 'chrono_portal');
+  assert.equal(getTheme('tarot-arcana').name, 'tarot_arcana');
 
   assert.throws(() => registerTheme({ name: '__proto__', defaultColors: {}, renderDial: () => '', renderHands: () => '' }), /Invalid clock theme name/);
   assert.throws(() => registerTheme({ name: 'constructor', defaultColors: {}, renderDial: () => '', renderHands: () => '' }), /Invalid clock theme name/);
@@ -108,13 +118,13 @@ test('renderClockSVG escapes XML attributes/text and sanitizes color overrides',
   assert.equal(svg.includes('&lt;svg onload=alert(1)&gt;'), true);
 });
 
-test('All 69 built-in themes produce balanced SVG with valid <defs> and <use> refs', async () => {
+test('All 99 built-in themes produce balanced SVG with valid <defs> and <use> refs', async () => {
   const { builtInThemes, renderClockSVG, getTimeData } = await import('../dist/index.js');
   const uniqueThemes = new Map();
   for (const [k, t] of Object.entries(builtInThemes)) {
     if (!uniqueThemes.has(t)) uniqueThemes.set(t, k);
   }
-  assert.equal(uniqueThemes.size, 69);
+  assert.equal(uniqueThemes.size, 99);
 
   const sampleTime = {
     ...getTimeData('UTC', true),
@@ -164,7 +174,7 @@ test('All 69 built-in themes produce balanced SVG with valid <defs> and <use> re
   }
 });
 
-test('All 40 bespoke themes honor overrides/toggles, live complications, and getTimeData works cleanly', async () => {
+test('All 70 bespoke themes honor overrides/toggles, live complications, and getTimeData works cleanly', async () => {
   const { renderClockSVG, getTimeData } = await import('../dist/index.js');
   const tSample = {
     ...getTimeData('UTC', false),

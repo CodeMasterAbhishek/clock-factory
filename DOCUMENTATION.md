@@ -1,6 +1,6 @@
 # Clock Factory Documentation
 
-This document provides detailed technical information on the API, available themes (69 total across 9 categories), and advanced customization for the `<analog-clock>` web component.
+This document provides detailed technical information on the API, available themes (99 total across 9 categories), and advanced customization for the `<analog-clock>` web component.
 
 ---
 
@@ -95,8 +95,8 @@ Instances of `AnalogClock` expose the following methods when accessed via JavaSc
 | `mushroom_cottage` | **Enchanted Toadstool Cottage** | Crimson-spotted mushroom house tucked in emerald moss with arched oak door, warm leaded windows, and curling smoke hearts |
 | `boba_panda` | **Honey Boba Bubble Panda** | Pastel strawberry-taro bubble tea cup layered with glossy boba pearls and a chubby panda peeking over in a strawberry beret |
 
-### Gaming & Arcade Worlds (5 Clocks)
-*Pixel cartridges, coin-op vector CRT grids, alchemy grimoires, and mecha cockpits*
+### Gaming & Arcade Worlds (35 Clocks)
+*Handheld LCD nostalgia, chiptune synths, tabletop dungeons, cyberdecks, tactical cockpits, and retro arenas*
 
 | Theme ID | Name | Description |
 | :--- | :--- | :--- |
@@ -105,6 +105,36 @@ Instances of `AnalogClock` expose the following methods when accessed via JavaSc
 | `fantasy_grimoire` | **Arcane Mana Grimoire** | Obsidian & aged-brass alchemy summoning circle etched with runes and glowing cyan/amethyst cardinal mana crystals |
 | `isometric_voxel` | **Skyblock Voxel Island** | Isometric 3D floating cube sky-island with grass voxels, blocky oak tree, lantern, and cascading cyan waterfall |
 | `mecha_cockpit` | **Titan Mech Hangar HUD** | Armored steel bulkhead plates with hazard caution stripes, glowing hex energy lattice, hydraulic gauge arcs, and V-fin hands |
+| `pocket_handheld` | **90s Dot-Matrix Pocket Handheld** | Warm cream handheld casing with olive-pea dot-matrix LCD sprites, glowing red battery LED, dark grey D-pad, and burgundy A/B buttons |
+| `cartridge_synth` | **16-Bit Chiptune Sequencer** | Gunmetal ROM cartridge housing with side grip ribs, FM oscilloscope trace, spectrum equalizer bars, and gold PCB contact fingers |
+| `space_shmup` | **Bullet-Hell Starfighter Shmup** | Crimson and cyan coin-op marquee bezel with descending boss dreadnought, bullet spirals, twin lasers, and delta starfighter |
+| `brick_puzzle` | **Tetromino Falling Block Matrix** | Stone-brick housing framing a slate playfield matrix, SCORE/LINES and NEXT preview boxes, and polyomino block hands |
+| `pinball_chrome` | **Chrome Steel Bumper Pinball** | Polished chrome lockbar bezel with glowing spring pop-bumpers, slingshot triangles, flipper bats, plunger lane, and steel ball |
+| `souls_bonfire` | **Ember Bonfire Sanctuary** | Tarnished gothic iron bezel, ruined pointed arch, crackling ember flames, skull relic, and coiled greatsword hands |
+| `dragon_hoard` | **Wyrm Treasure Vault** | Riveted dragon-scale gold bezel, cavern stalactites, coiled dragon silhouette with molten eye, coin mound, chalice, and gemstones |
+| `polyhedral_dice` | **Tabletop Critical D20 Dice** | Brass filigree rulebook bezel showcasing faceted centerpiece 20-sided icosahedron flanked by D4, D6, D8, and D12 dice silhouettes |
+| `alchemy_potion` | **Alchemist Apothecary Rack** | Verdigris-brass bezel and oak shelves holding crimson HP flask, azure MP potion, emerald stamina elixir, herbs, and candles |
+| `tavern_hearth` | **Cozy RPG Inn Hearth** | Copper and oak bezel over a blazing stone fireplace with hanging iron cauldron, frothy wooden tankard, and pinned quest parchment |
+| `cyber_netrunner` | **Neon Matrix Breach Deck** | Carbon and neon-pink cyberdeck framing wireframe skyline silhouettes, glowing holo billboards, pulsing ICE hexagon, and mono-wire blade hand |
+| `tactical_radar` | **Spec-Ops Night Vision Thermal** | Matte titanium quad-tube NVG bezel with concentric range rings, live rotating radar sweep cone, ballistic crosshair, and thermal targets |
+| `extraction_airlock` | **Orbital Salvage Airlock** | Scratched bulkhead steel doors with diagonal hazard bars, hydraulic locking pistons, PSI gauge, and dust-storm Mars porthole |
+| `holo_chess` | **Galactic Holo-Board Chess** | Brushed gunmetal and brass emitter table projecting glowing holographic beast and knight game pieces across concentric board rings |
+| `chrono_portal` | **Dual-Portal Lab Chamber** | Lab-steel instrument bezel linking a cyan entrance portal and molten-orange exit portal by energy beam across a suspended weighted cube |
+| `drift_touge` | **Midnight Mountain Drift Gauge** | Crimson anodized JDM bezel over mountain ridge silhouettes, switchback hairpin road, twin crimson tail-light trails, and tachometer sweeper |
+| `flight_horizon` | **Stealth Fighter HUD Horizon** | Matte cockpit bezel featuring bank-angle roll arc, green pitch ladder horizon bars, digital airspeed/altitude ladders, and flight path marker |
+| `pirate_galleon` | **Corsair Spyglass & Kraken** | Weathered brass spyglass and rope bezel framing storm lightning, rhumb lines watermark, three-masted galleon sails, and black pirate pennant |
+| `steampunk_airship` | **Brass Automaton Sky-Ship** | Riveted copper boiler bezel with exposed interlocking brass cogwheels, golden sunset clouds, and Victorian dirigible gondola |
+| `samurai_dojo` | **Kurosawa Crimson Bamboo Dojo** | Matte iron tsuba sword-guard bezel over a giant crimson sumi-e moon, swaying black bamboo, red lantern, shoji lattice, and crossed katanas |
+| `abandoned_asylum` | **Survival Horror Flashlight Beam** | Rusted iron bezel peering down a dark corridor via a sweeping tactical flashlight cone past hanging chains, chalk tallies, and exit strobe |
+| `deep_submersible` | **Abyssal Bathysphere Porthole** | Cast bronze 12-rivet porthole shining floodlight beams over midnight trench thermal vents, rising bubbles, and glowing jellyfish |
+| `zombie_bunker` | **Outbreak Bunker Geiger Counter** | Military olive riveted bezel housing an amber analog Geiger window at 12 o'clock and glowing radioactive trefoil hazard emblem |
+| `frostpunk_generator` | **Frostland Steam Core Tower** | Ice-crusted brass boiler bezel overlooking a snow-buried crater city and blazing steam generator tower with glowing furnace grates |
+| `astro_lander` | **Lunar Rover Apollo-76 Sim** | Brushed astronaut titanium bezel framing crisp starfield specks, blue Earthrise sphere, thruster plume, and gold-foil four-legged lander |
+| `cozy_farmstead` | **Pixel Valley Harvest Mill** | Honey-oak wood bezel overlooking rolling pastures, tilled soil rows with pumpkins, white picket fence, red barn, and rotating windmill sails |
+| `rhythm_neon` | **Neon Rhythm Lane Highway** | Neon-spectrum stage bezel with equalizer speakers, perspective 4-lane highway, incoming diamond note gems, strike receptors, and guitar/drumstick hands |
+| `grandmaster_chess` | **Tournament Obsidian Chessboard** | Mahogany and brass chess-clock frame inlaid with a clipped 8x8 chessboard, ivory king, obsidian queen, and blitz timer flag hand |
+| `arena_fighter` | **16-Bit K.O. Dojo Arena** | Championship belt bezel above wooden dojo floorboards, P1 vs P2 life bars, KO timer emblem, and clashing fire and lightning waves |
+| `tarot_arcana` | **Rogue Deckbuilder Gold Card** | Antique brass card-table bezel on velvet constellation cloth featuring a tilted gilded ivory arcana card with crescent moon and filigree hands |
 
 ### Luxury Haute Horlogerie (5 Clocks)
 *Fine mechanical complications, Grand Feu enamel, guilloché textures, and dive tools*
