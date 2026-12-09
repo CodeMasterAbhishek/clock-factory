@@ -64,13 +64,13 @@ export const japanTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Sleek Matte Black Needle with White Lume Segment) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="145.5,72 154.5,72 152,154 148,154" fill="#111827" filter="url(#drop-shadow)"/>
+        <polygon points="145.5,72 154.5,72 152,154 148,154" fill="${colors.hourHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="78" x2="150" y2="120" stroke="#ffffff" stroke-width="2"/>
       </g>
       
       <!-- Minute Hand (Sleek Matte Black Needle with White Lume Segment) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="146,38 154,38 152,155 148,155" fill="#111827" filter="url(#drop-shadow)"/>
+        <polygon points="146,38 154,38 152,155 148,155" fill="${colors.minuteHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="44" x2="150" y2="120" stroke="#ffffff" stroke-width="2"/>
       </g>
       

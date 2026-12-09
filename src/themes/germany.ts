@@ -62,13 +62,13 @@ export const germanyTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Precision White Tapered Pointer) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="145.5,72 154.5,72 151.5,155 148.5,155" fill="#ffffff" filter="url(#drop-shadow)"/>
+        <polygon points="145.5,72 154.5,72 151.5,155 148.5,155" fill="${colors.hourHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="78" x2="150" y2="145" stroke="#ffce00" stroke-width="1.8"/>
       </g>
       
       <!-- Minute Hand (Precision White Tapered Pointer) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="146,38 154,38 151.5,155 148.5,155" fill="#ffffff" filter="url(#drop-shadow)"/>
+        <polygon points="146,38 154,38 151.5,155 148.5,155" fill="${colors.minuteHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="44" x2="150" y2="145" stroke="#ffce00" stroke-width="1.8"/>
       </g>
       

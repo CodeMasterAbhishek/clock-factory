@@ -227,24 +227,24 @@ export const terrariumTheme: ClockThemeRenderer = {
       <g filter="url(#terra_hand_shadow)">
         <!-- Hour Hand: Geometric Copper & Emerald Obelisk Hand -->
         <g transform="rotate(${time.hourAngle} 150 150)">
-          <path d="M 146 150 L 148 76 L 150 64 L 152 76 L 154 150 Z" fill="#064e3b" stroke="#d97706" stroke-width="1.4"/>
+          <path d="M 146 150 L 148 76 L 150 64 L 152 76 L 154 150 Z" fill="${colors.hourHand}" stroke="#d97706" stroke-width="1.4"/>
           <line x1="150" y1="140" x2="150" y2="76" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="150" cy="162" r="4.2" fill="#064e3b" stroke="#d97706" stroke-width="1"/>
+          <circle cx="150" cy="162" r="4.2" fill="${colors.hourHand}" stroke="#d97706" stroke-width="1"/>
         </g>
 
         <!-- Minute Hand: Slender Copper & Jade Polygon Needle Hand -->
         <g transform="rotate(${time.minuteAngle} 150 150)">
-          <path d="M 147 150 L 148.5 38 L 150 26 L 151.5 38 L 153 150 Z" fill="#047857" stroke="#d97706" stroke-width="1.4"/>
+          <path d="M 147 150 L 148.5 38 L 150 26 L 151.5 38 L 153 150 Z" fill="${colors.minuteHand}" stroke="#d97706" stroke-width="1.4"/>
           <line x1="150" y1="140" x2="150" y2="40" stroke="#a7f3d0" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="150" cy="166" r="3.6" fill="#047857" stroke="#d97706" stroke-width="1"/>
+          <circle cx="150" cy="166" r="3.6" fill="${colors.minuteHand}" stroke="#d97706" stroke-width="1"/>
         </g>
 
         <!-- Second Hand: Polished Amber / Copper Second Pointer with Rosette Bead -->
         ${options.showSeconds !== false ? `
         <g transform="rotate(${time.secondAngle} 150 150)">
-          <line x1="150" y1="172" x2="150" y2="16" stroke="#d97706" stroke-width="1.6"/>
+          <line x1="150" y1="172" x2="150" y2="16" stroke="${colors.secondHand}" stroke-width="1.6"/>
           <circle cx="150" cy="16" r="3.5" fill="#f59e0b" stroke="#ffffff" stroke-width="0.8"/>
-          <circle cx="150" cy="150" r="4" fill="#d97706"/>
+          <circle cx="150" cy="150" r="4" fill="${colors.secondHand}"/>
         </g>
         ` : ''}
 

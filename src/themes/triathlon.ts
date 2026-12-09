@@ -80,13 +80,13 @@ export const triathlonTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Neon Tapered Pointer) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="146,75 154,75 152,154 148,154" fill="#ffffff" filter="url(#drop-shadow)"/>
+        <polygon points="146,75 154,75 152,154 148,154" fill="${colors.hourHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="80" x2="150" y2="150" stroke="#84cc16" stroke-width="2"/>
       </g>
       
       <!-- Minute Hand (Neon Tapered Pointer) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="146.5,42 153.5,42 152,155 148,155" fill="#ffffff" filter="url(#drop-shadow)"/>
+        <polygon points="146.5,42 153.5,42 152,155 148,155" fill="${colors.minuteHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="48" x2="150" y2="150" stroke="#84cc16" stroke-width="2"/>
       </g>
       

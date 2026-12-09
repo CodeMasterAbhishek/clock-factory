@@ -52,13 +52,18 @@ export const ukTheme: ClockThemeRenderer = {
     const labelText = options.label || 'UK · EUROPE/LONDON';
 
     return `
+      <defs>
+        <clipPath id="uk_dial_clip">
+          <circle cx="150" cy="150" r="139"/>
+        </clipPath>
+      </defs>
       
       <!-- Royal Bezel & Union Jack Dial -->
       <circle cx="150" cy="150" r="147" fill="#001440" stroke="#c8102e" stroke-width="4"/>
       <circle cx="150" cy="150" r="139" fill="${colors.face}" stroke="#ffffff" stroke-width="1.5"/>
 
       <!-- Union Jack Graphic Base -->
-      <g class="union-jack-bg">${unionJack}</g>
+      <g class="union-jack-bg" clip-path="url(#uk_dial_clip)">${unionJack}</g>
       <circle cx="150" cy="150" r="139" fill="none" stroke="#001440" stroke-width="3"/>
 
       <!-- Chapter Ring for Numerals -->
@@ -79,14 +84,14 @@ export const ukTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Breguet Moon Hand) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <line x1="150" y1="78" x2="150" y2="150" stroke="#ffffff" stroke-width="3" filter="url(#drop-shadow)"/>
-        <circle cx="150" cy="95" r="7.5" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+        <line x1="150" y1="78" x2="150" y2="150" stroke="${colors.hourHand}" stroke-width="3" filter="url(#drop-shadow)"/>
+        <circle cx="150" cy="95" r="7.5" fill="none" stroke="${colors.hourHand}" stroke-width="2.2"/>
       </g>
       
       <!-- Minute Hand (Breguet Moon Hand) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <line x1="150" y1="42" x2="150" y2="150" stroke="#ffffff" stroke-width="2.5" filter="url(#drop-shadow)"/>
-        <circle cx="150" cy="62" r="6.5" fill="none" stroke="#ffffff" stroke-width="2"/>
+        <line x1="150" y1="42" x2="150" y2="150" stroke="${colors.minuteHand}" stroke-width="2.5" filter="url(#drop-shadow)"/>
+        <circle cx="150" cy="62" r="6.5" fill="none" stroke="${colors.minuteHand}" stroke-width="2"/>
       </g>
       
       ${showSeconds ? `

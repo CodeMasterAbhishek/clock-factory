@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const omega_speedmasterTheme: ClockThemeRenderer = {
   name: 'Omega Speedmaster',
-  description: 'The Moonwatch, iconic chronograph with a black dial and tachymeter bezel',
+  description: 'Lunar chronograph tribute with a matte black dial and tachymeter bezel',
   defaultColors: {
     face: '#111111', // Matte black
     dialBorder: '#c0c0c0',
@@ -94,47 +94,47 @@ export const omega_speedmasterTheme: ClockThemeRenderer = {
       <!-- Hour Markers -->
       <g class="hour-markers">${dialMarkers}</g>
       
-      <!-- Logo and Text -->
-      <!-- Omega symbol approximation -->
-      <path d="M 144 80 A 6 6 0 1 1 156 80 L 158 80 L 158 82 L 156 82 A 4 4 0 0 0 144 82 L 142 82 L 142 80 Z" fill="#ffffff" />
-      <text x="150" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#ffffff" letter-spacing="1">OMEGA</text>
-      <text x="150" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#ffffff">Speedmaster</text>
+      <!-- Label and Text -->
+      <circle cx="150" cy="78" r="5" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="150" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#ffffff" letter-spacing="1.2">CHRONOGRAPH</text>
+      <text x="150" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#ffffff">LUNAR EDITION</text>
       <text x="150" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff">PROFESSIONAL</text>
       <text x="150" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff">SWISS MADE</text>
     `;
   },
   renderHands(options: ClockOptions, colors: ThemeColors, time: TimeData): string {
     const showSeconds = options.showSeconds !== false;
+    const min30Angle = ((time.minutes % 30) + time.seconds / 60) * 12;
     
     return `
       <!-- Subdial Hands -->
       <g transform="rotate(${time.secondAngle} 95 150)">
         <polygon points="95,153 93,130 97,130" fill="#ffffff"/>
       </g>
-      <g transform="rotate(${time.minuteAngle} 205 150)">
+      <g transform="rotate(${min30Angle} 205 150)">
         <polygon points="205,153 203,130 207,130" fill="#ffffff"/>
       </g>
-      <g transform="rotate(${time.hourAngle * 2} 150 205)">
+      <g transform="rotate(${time.hourAngle} 150 205)">
         <polygon points="150,208 148,185 152,185" fill="#ffffff"/>
       </g>
 
       <!-- Hour Hand (Baton with luminous insert) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="150,85 146,95 146,155 154,155 154,95" fill="#ffffff"/>
+        <polygon points="150,85 146,95 146,155 154,155 154,95" fill="${colors.hourHand}"/>
         <rect x="148" y="97" width="4" height="40" fill="#111111"/>
       </g>
       
       <!-- Minute Hand (Baton with luminous insert) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="150,45 146,55 146,155 154,155 154,55" fill="#ffffff"/>
+        <polygon points="150,45 146,55 146,155 154,155 154,55" fill="${colors.minuteHand}"/>
         <rect x="148" y="57" width="4" height="80" fill="#111111"/>
       </g>
       
       ${showSeconds ? `
       <!-- Chronograph Second Hand (Spear with luminous dot) -->
       <g class="hand second-hand" transform="rotate(${time.secondAngle} 150 150)">
-        <line x1="150" y1="180" x2="150" y2="35" stroke="#ffffff" stroke-width="1.5"/>
-        <polygon points="150,30 148,45 152,45" fill="#ffffff"/>
+        <line x1="150" y1="180" x2="150" y2="35" stroke="${colors.secondHand}" stroke-width="1.5"/>
+        <polygon points="150,30 148,45 152,45" fill="${colors.secondHand}"/>
       </g>
       ` : ''}
       

@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const tag_heuer_monacoTheme: ClockThemeRenderer = {
   name: 'TAG Heuer Monaco',
-  description: 'Iconic square-cased chronograph with a blue dial, made famous by Steve McQueen',
+  description: 'Square-cased motorsport chronograph tribute with a racing blue dial and dual square sub-dials',
   defaultColors: {
     face: '#1d3557', // Matte blue
     dialBorder: '#e0e0e0',
@@ -62,15 +62,15 @@ export const tag_heuer_monacoTheme: ClockThemeRenderer = {
       
       <!-- Date Window at 6 o'clock -->
       <rect x="140" y="240" width="20" height="15" fill="#ffffff" stroke="#c0c0c0" stroke-width="1"/>
-      <text x="150" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="10" fill="#000000">11</text>
+      <text x="150" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="10" fill="#000000">${time.date ?? 11}</text>
       
       <!-- Logo and Text -->
-      <!-- TAG Heuer Shield -->
+      <!-- Racing Shield -->
       <path d="M 140 70 L 160 70 L 158 90 C 158 95 150 100 150 100 C 150 100 142 95 142 90 Z" fill="#ffffff" stroke="#4a6991" stroke-width="0.5"/>
-      <text x="150" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" font-weight="bold" fill="#000000">TAG</text>
-      <text x="150" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#000000">HEUER</text>
+      <text x="150" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" font-weight="bold" fill="#000000">GP</text>
+      <text x="150" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" font-weight="bold" fill="#000000">RACING</text>
       
-      <text x="150" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#ffffff" letter-spacing="1">MONACO</text>
+      <text x="150" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff" letter-spacing="1">MONTE CARLO</text>
       <text x="150" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff">AUTOMATIC</text>
       <text x="150" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff">CHRONOGRAPH</text>
       
@@ -79,26 +79,27 @@ export const tag_heuer_monacoTheme: ClockThemeRenderer = {
   },
   renderHands(options: ClockOptions, colors: ThemeColors, time: TimeData): string {
     const showSeconds = options.showSeconds !== false;
+    const min30Angle = ((time.minutes % 30) + time.seconds / 60) * 12;
     
     return `
       <!-- Subdial Hands -->
       <g transform="rotate(${time.secondAngle} 90 150)">
         <polygon points="90,152 88,135 92,135" fill="#000000"/>
       </g>
-      <g transform="rotate(${time.minuteAngle} 210 150)">
+      <g transform="rotate(${min30Angle} 210 150)">
         <polygon points="210,152 208,135 212,135" fill="#000000"/>
       </g>
 
       <!-- Hour Hand (Baton) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <rect x="146" y="80" width="8" height="75" fill="#ffffff" stroke="#c0c0c0" stroke-width="1"/>
+        <rect x="146" y="80" width="8" height="75" fill="${colors.hourHand}" stroke="#c0c0c0" stroke-width="1"/>
         <!-- Red stripe -->
         <rect x="149" y="85" width="2" height="40" fill="${colors.accent}"/>
       </g>
       
       <!-- Minute Hand (Baton) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <rect x="146" y="45" width="8" height="110" fill="#ffffff" stroke="#c0c0c0" stroke-width="1"/>
+        <rect x="146" y="45" width="8" height="110" fill="${colors.minuteHand}" stroke="#c0c0c0" stroke-width="1"/>
         <!-- Red stripe -->
         <rect x="149" y="50" width="2" height="70" fill="${colors.accent}"/>
       </g>

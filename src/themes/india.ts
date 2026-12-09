@@ -169,7 +169,7 @@ export const indiaTheme: ClockThemeRenderer = {
           <!-- Left Facet (Reflective Navy) -->
           <polygon points="150,152 144,142 145.5,74 150,68" fill="#1e3a8a" stroke="#000080" stroke-width="0.8"/>
           <!-- Right Facet (Deep Navy Shadow) -->
-          <polygon points="150,152 156,142 154.5,74 150,68" fill="#000080" stroke="#000080" stroke-width="0.8"/>
+          <polygon points="150,152 156,142 154.5,74 150,68" fill="${colors.hourHand}" stroke="#000080" stroke-width="0.8"/>
           <!-- Central Luminous Strip -->
           <line x1="150" y1="135" x2="150" y2="76" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
         </g>
@@ -179,7 +179,7 @@ export const indiaTheme: ClockThemeRenderer = {
           <!-- Left Facet -->
           <polygon points="150,154 144.5,142 146.5,38 150,30" fill="#1e3a8a" stroke="#000080" stroke-width="0.8"/>
           <!-- Right Facet -->
-          <polygon points="150,154 155.5,142 153.5,38 150,30" fill="#000080" stroke="#000080" stroke-width="0.8"/>
+          <polygon points="150,154 155.5,142 153.5,38 150,30" fill="${colors.minuteHand}" stroke="#000080" stroke-width="0.8"/>
           <!-- Central Luminous Strip -->
           <line x1="150" y1="135" x2="150" y2="40" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
         </g>
@@ -188,11 +188,11 @@ export const indiaTheme: ClockThemeRenderer = {
         <!-- High-Precision Saffron Second Hand with Open Chakra Counterweight -->
         <g transform="rotate(${time.secondAngle} 150 150)">
           <!-- Slender Saffron Needle -->
-          <line x1="150" y1="182" x2="150" y2="16" stroke="#ff9933" stroke-width="1.8"/>
+          <line x1="150" y1="182" x2="150" y2="16" stroke="${colors.secondHand}" stroke-width="1.8"/>
           <!-- Saffron Arrow Head -->
-          <polygon points="148,22 152,22 150,14" fill="#ff9933"/>
+          <polygon points="148,22 152,22 150,14" fill="${colors.secondHand}"/>
           <!-- Open Ring Counterweight with Blue Center -->
-          <circle cx="150" cy="165" r="4.5" fill="none" stroke="#ff9933" stroke-width="1.5"/>
+          <circle cx="150" cy="165" r="4.5" fill="none" stroke="${colors.secondHand}" stroke-width="1.5"/>
           <circle cx="150" cy="165" r="2" fill="#000080"/>
         </g>
         ` : ''}

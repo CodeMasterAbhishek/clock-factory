@@ -14,7 +14,7 @@ Bring your dashboards, world clocks, landing pages, and apps to life with **132 
 
 <p align="center">
   <a href="https://www.npmjs.com/package/clock-factory"><img src="https://img.shields.io/npm/v/clock-factory.svg?style=flat-square&color=3b82f6" alt="npm version"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Proprietary-red.svg?style=flat-square" alt="License: Proprietary"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981.svg?style=flat-square" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/TypeScript-Ready-2563eb.svg?style=flat-square" alt="TypeScript Ready">
   <a href="https://codemasterabhishek.github.io/clock-factory/"><img src="https://img.shields.io/badge/Live-Showcase-10b981.svg?style=flat-square" alt="Live Demo"></a>
 </p>
@@ -150,12 +150,13 @@ The `<analog-clock>` element accepts the following attributes:
 | `timezone` | `string` | Local | Valid IANA timezone string (e.g., `"Asia/Kolkata"`, `"UTC"`). |
 | `smooth` | `boolean` | `true` | `true` for continuous 60 FPS sweep, `false` for 1-second quartz stepping. |
 | `size` | `string` | `"100%"` | Clock dimensions in CSS units (e.g., `"240px"`, `"16rem"`, `"100%"`). |
-| `accent-color` | `string` | *Theme* | Override color for second hand, accents, and center cap. |
-| `face-color` | `string` | *Theme* | Override background color for the clock dial. |
-| `hand-color` | `string` | *Theme* | Override color for hour and minute hands. |
+| `accent-color` | `string` | *Theme* | Override color for second hand, accents, and center cap (where supported by theme). |
+| `face-color` | `string` | *Theme* | Override background color for the clock dial (where supported by theme). |
+| `hand-color` | `string` | *Theme* | Override color for hour and minute hands (where supported by theme). |
 | `show-seconds` | `boolean` | `true` | Show or hide the second hand. |
-| `show-ticks` | `boolean` | `true` | Show or hide hour and minute tick marks. |
-| `show-numbers` | `boolean` | `true` | Show or hide hour numerals / markers. |
+| `show-ticks` | `boolean` | `true` | Show or hide minute tick marks (where supported by theme). |
+| `show-numbers` | `boolean \| "arabic" \| "roman"` | `true` | Show or hide hour numerals (on themes that render numerals). |
+| `label` | `string` | *Theme* | Custom dial inscription text (on themes with dial labels). |
 
 ### Element Methods
 
@@ -189,6 +190,18 @@ clock.setTheme('rainforest_canopy');
 clock.setTimezone('America/Sao_Paulo');
 ```
 
+### Lightweight Tree-Shakable Subpath Imports
+
+For smaller bundles when you only need specific themes, import from `clock-factory/core` and register only the themes you use:
+
+```javascript
+import { createClock, registerTheme } from 'clock-factory/core';
+import { indiaTheme } from 'clock-factory/themes/india';
+
+registerTheme(indiaTheme);
+createClock('#clock-container', { theme: 'india', size: '240px' });
+```
+
 ---
 
 ## Available Themes
@@ -211,7 +224,7 @@ clock.setTimezone('America/Sao_Paulo');
 | `skateboarding_street` | **Street Skatepark** | Concrete bowl skate park texture with skate deck silhouette and urethane wheels |
 | `baseball_diamond` | **Major League Diamond** | Red clay infield dirt and outfield lawn grass with double red-stitched baseball dial |
 | `surfing_pipeline` | **Banzai Pipeline** | Giant ocean barrel wave with translucent turquoise curling lip, foamy white water spray, and surfer carving the pocket |
-| `diver` | **Ocean Diver Pro Submariner Ceramic Bezel Watch** | Pro Diver watch with notched ceramic bezel, luminous geometric indices, and Mercedes-style hands |
+| `diver` | **Ocean Diver Pro Ceramic Bezel Watch** | Pro Diver watch with notched ceramic bezel, luminous geometric indices, and Mercedes-style hands |
 | `racing` | **Motorsport Racing Tachometer RPM Gauge** | Motorsport racing speedometer with carbon-fiber textured dial, high-RPM redline gauge zone, and racing needle |
 | `pilot` | **Aviator Flieger Pilot Cockpit Instrument** | Aviation Flieger pilot watch with cockpit matte black dial, high-vis sword hands, and 12-hour triangle |
 | `gshock` | **Tactical Stealth Armored Bezel Military Field Watch** | Tactical stealth field watch with armored octagonal bezel, corner hex bolts, and stencil typography |
@@ -323,16 +336,16 @@ clock.setTimezone('America/Sao_Paulo');
 | :--- | :--- | :--- |
 | `swiss` | **Swiss Railway Station Clock Mondaine Lollipop** | Iconic Swiss Railway station clock with high-contrast dial and signature lollipop second hand |
 | `luxury` | **Luxury Chronometer Roman Numerals Gold Bezel** | Prestige luxury chronograph with Roman numerals, brushed gold bezel, and refined sub-dial textures |
-| `rolex-submariner` | **Rolex Submariner Dive Watch** | Iconic dive watch with a black dial, mercedes hands, and a diver bezel |
-| `rolex-daytona` | **Rolex Daytona Chronograph** | Legendary chronograph with a tachymetric scale bezel and three sub-dials |
-| `patek-philippe-nautilus` | **Patek Philippe Nautilus** | Luxury sports watch with an iconic porthole-inspired octagonal bezel and horizontal embossed dial |
-| `audemars-piguet-royal-oak` | **Audemars Piguet Royal Oak** | Iconic octagonal bezel with hexagonal screws and tapisserie dial |
-| `omega-speedmaster` | **Omega Speedmaster Moonwatch** | The Moonwatch, iconic chronograph with a black dial and tachymeter bezel |
-| `tag-heuer-monaco` | **TAG Heuer Monaco** | Iconic square-cased chronograph with a blue dial, made famous by Steve McQueen |
-| `breitling-navitimer` | **Breitling Navitimer** | Legendary aviation chronograph with a complex slide rule bezel and three sub-dials |
-| `cartier-santos` | **Cartier Santos** | Classic square watch with rounded corners, 8 screws, and roman numerals |
-| `iwc-portugieser` | **IWC Portugieser** | Elegant chronometer with a clean silver dial, applied Arabic numerals and feuille (leaf) hands |
-| `titan-edge` | **Titan Edge** | Ultra-slim, minimalist quartz watch with a sleek black dial and two hands |
+| `rolex-submariner` | **Deep Diver Watch Tribute** | Classic dive watch tribute with a black dial, mercedes hands, and rotating diver bezel |
+| `rolex-daytona` | **Cosmograph Chronograph Tribute** | Motorsport chronograph tribute with a tachymetric scale bezel and three sub-dials |
+| `patek-philippe-nautilus` | **Porthole Sport Watch Tribute** | Luxury sports watch tribute with a porthole-inspired octagonal bezel and horizontal embossed dial |
+| `audemars-piguet-royal-oak` | **Royal Octagon Watch Tribute** | Octagonal bezel sports watch tribute with hexagonal screws and tapisserie dial |
+| `omega-speedmaster` | **Lunar Chronograph Tribute** | Lunar chronograph tribute with a matte black dial and tachymeter bezel |
+| `tag-heuer-monaco` | **Monte Carlo Racing Chronograph Tribute** | Square-cased motorsport chronograph tribute with a racing blue dial and dual square sub-dials |
+| `breitling-navitimer` | **Aviator Slide-Rule Chronograph Tribute** | Aviation chronograph tribute with a complex slide rule bezel and three sub-dials |
+| `cartier-santos` | **Classique Square Roman Tribute** | Classic square dress watch tribute with rounded corners, 8 bezel screws, and Roman numerals |
+| `iwc-portugieser` | **Portuguese Regulator Dress Tribute** | Classic dress chronometer tribute with a clean silver dial, applied Arabic numerals, and leaf hands |
+| `titan-edge` | **Minimal Ultra-Slim Quartz Tribute** | Ultra-slim minimalist quartz watch tribute with a sleek black dial and two hands |
 | `vintage` | **Victorian Antique Pocket Watch Parchment Breguet** | Antique Victorian pocket watch with parchment dial, ornate serif numerals, and filigree Breguet hands |
 
 ### Countries & National Heritage (29 Clocks)
@@ -375,9 +388,9 @@ clock.setTimezone('America/Sao_Paulo');
 
 | Theme ID | Name | Description |
 | :--- | :--- | :--- |
-| `pokemon` | **Pokemon Pokeball Pikachu Lightning Watch** | Pokémon Pokéball watch with red & white split dial, central release button hub, and Pikachu lightning bolt second hand |
-| `mario` | **Super Mario Bros Mushroom Kingdom Super Star Watch** | Super Mario Bros watch with Mushroom Kingdom sky blue dial, Super Star motif, and pixel brick chapter ring |
-| `cyberpunk2077` | **Cyberpunk 2077 Night City Yellow HUD Watch** | Cyberpunk 2077 Night City watch with electric yellow dial, HUD target reticle, and Samurai cyber-skull emblem |
+| `pokemon` | **Volt Sphere Lightning Watch Tribute** | Split red-and-white sphere tribute watch with central button hub and electric lightning bolt second hand |
+| `mario` | **Pixel Star Kingdom Watch Tribute** | Retro 8-bit sky-blue platformer tribute watch with smiling star emblem and golden chapter indices |
+| `cyberpunk2077` | **Night Runner Yellow HUD Tribute** | High-voltage yellow cybernetic HUD tribute watch with target reticle and cyber-skull emblem |
 
 ---
 
@@ -438,5 +451,4 @@ Once registered, use it anywhere:
 
 ## License
 
-Proprietary. All rights reserved. Copyright (c) 2026 CodeMasterAbhishek.
-Unauthorized copying, distribution, or commercial use without permission is strictly prohibited.
+MIT License. Copyright (c) 2026 CodeMasterAbhishek. See [LICENSE](./LICENSE) for details.

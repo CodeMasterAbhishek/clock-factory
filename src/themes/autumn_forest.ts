@@ -222,24 +222,24 @@ export const autumn_forestTheme: ClockThemeRenderer = {
       <g filter="url(#aspen_hand_shadow)">
         <!-- Hour Hand: Carved Autumn Bronze Leaf Spear -->
         <g transform="rotate(${time.hourAngle} 150 150)">
-          <path d="M 146 150 L 148 76 L 150 64 L 152 76 L 154 150 Z" fill="#7c2d12" stroke="#f59e0b" stroke-width="1.4"/>
+          <path d="M 146 150 L 148 76 L 150 64 L 152 76 L 154 150 Z" fill="${colors.hourHand}" stroke="#f59e0b" stroke-width="1.4"/>
           <line x1="150" y1="140" x2="150" y2="76" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="150" cy="162" r="4.2" fill="#7c2d12" stroke="#f59e0b" stroke-width="1"/>
+          <circle cx="150" cy="162" r="4.2" fill="${colors.hourHand}" stroke="#f59e0b" stroke-width="1"/>
         </g>
 
         <!-- Minute Hand: Slender Terracotta & Gold Flèche Hand -->
         <g transform="rotate(${time.minuteAngle} 150 150)">
-          <path d="M 147 150 L 148.5 38 L 150 26 L 151.5 38 L 153 150 Z" fill="#9a3412" stroke="#f59e0b" stroke-width="1.4"/>
+          <path d="M 147 150 L 148.5 38 L 150 26 L 151.5 38 L 153 150 Z" fill="${colors.minuteHand}" stroke="#f59e0b" stroke-width="1.4"/>
           <line x1="150" y1="140" x2="150" y2="40" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="150" cy="166" r="3.6" fill="#9a3412" stroke="#f59e0b" stroke-width="1"/>
+          <circle cx="150" cy="166" r="3.6" fill="${colors.minuteHand}" stroke="#f59e0b" stroke-width="1"/>
         </g>
 
         <!-- Second Hand: Fiery Amber / Crimson Needle with Leaf Counterweight -->
         ${options.showSeconds !== false ? `
         <g transform="rotate(${time.secondAngle} 150 150)">
-          <line x1="150" y1="172" x2="150" y2="16" stroke="#ea580c" stroke-width="1.6"/>
+          <line x1="150" y1="172" x2="150" y2="16" stroke="${colors.secondHand}" stroke-width="1.6"/>
           <circle cx="150" cy="16" r="3.5" fill="#f59e0b" stroke="#ffffff" stroke-width="0.8"/>
-          <circle cx="150" cy="150" r="4" fill="#ea580c"/>
+          <circle cx="150" cy="150" r="4" fill="${colors.secondHand}"/>
         </g>
         ` : ''}
 

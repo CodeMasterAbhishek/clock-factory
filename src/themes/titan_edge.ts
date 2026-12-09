@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const titan_edgeTheme: ClockThemeRenderer = {
   name: 'Titan Edge',
-  description: 'Ultra-slim, minimalist quartz watch with a sleek black dial and two hands',
+  description: 'Ultra-slim minimalist quartz watch tribute with a sleek black dial and two hands',
   defaultColors: {
     face: '#1a1a1a', // Black dial
     dialBorder: '#c0c0c0', // Silver/steel case
@@ -38,9 +38,9 @@ export const titan_edgeTheme: ClockThemeRenderer = {
       <!-- Hour Markers -->
       <g class="hour-markers">${dialMarkers}</g>
       
-      <!-- Logo and Text -->
-      <text x="150" y="85" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#ffffff" letter-spacing="3">TITAN</text>
-      <text x="150" y="100" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8" fill="#ffffff" letter-spacing="4">EDGE</text>
+      <!-- Label and Text -->
+      <text x="150" y="85" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#ffffff" letter-spacing="3">MINIMAL</text>
+      <text x="150" y="100" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="8" fill="#ffffff" letter-spacing="4">ULTRA SLIM</text>
       
       <text x="150" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#888888">SAPPHIRE CRYSTAL</text>
       <text x="150" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#555555">INDIA</text>

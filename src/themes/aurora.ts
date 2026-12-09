@@ -96,20 +96,20 @@ export const auroraTheme: ClockThemeRenderer = {
       <g filter="url(#hand_shadow)">
         <!-- Hour Hand: Luminous Emerald Blade -->
         <g transform="rotate(${time.hourAngle} 150 150)">
-          <line x1="150" y1="150" x2="150" y2="80" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+          <line x1="150" y1="150" x2="150" y2="80" stroke="${colors.hourHand}" stroke-width="4" stroke-linecap="round"/>
           <circle cx="150" cy="80" r="3" fill="#ffffff"/>
         </g>
         <!-- Minute Hand: Cyan Neon Spear -->
         <g transform="rotate(${time.minuteAngle} 150 150)">
-          <line x1="150" y1="150" x2="150" y2="40" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="150" y1="150" x2="150" y2="40" stroke="${colors.minuteHand}" stroke-width="2.5" stroke-linecap="round"/>
           <circle cx="150" cy="40" r="2.5" fill="#ffffff"/>
         </g>
         ${options.showSeconds !== false ? `
         <!-- Second Hand: Crimson Flare Needle -->
         <g transform="rotate(${time.secondAngle} 150 150)">
-          <line x1="150" y1="165" x2="150" y2="22" stroke="#f43f5e" stroke-width="1.6"/>
-          <circle cx="150" cy="22" r="3" fill="#f43f5e" stroke="#ffffff" stroke-width="0.8"/>
-          <circle cx="150" cy="150" r="3" fill="#f43f5e"/>
+          <line x1="150" y1="165" x2="150" y2="22" stroke="${colors.secondHand}" stroke-width="1.6"/>
+          <circle cx="150" cy="22" r="3" fill="${colors.secondHand}" stroke="#ffffff" stroke-width="0.8"/>
+          <circle cx="150" cy="150" r="3" fill="${colors.secondHand}"/>
         </g>
         ` : ''}
         <circle cx="150" cy="150" r="5.5" fill="#34d399" stroke="#ffffff" stroke-width="1.5"/>

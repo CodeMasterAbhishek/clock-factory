@@ -85,13 +85,13 @@ export const usaTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Polished White Sword with Gold Border) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="144,70 156,70 153,154 147,154" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5" filter="url(#drop-shadow)"/>
+        <polygon points="144,70 156,70 153,154 147,154" fill="${colors.hourHand}" stroke="#f59e0b" stroke-width="1.5" filter="url(#drop-shadow)"/>
         <line x1="150" y1="76" x2="150" y2="145" stroke="#b22234" stroke-width="2"/>
       </g>
       
       <!-- Minute Hand (Polished White Sword with Gold Border) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="145,38 155,38 152.5,155 147.5,155" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5" filter="url(#drop-shadow)"/>
+        <polygon points="145,38 155,38 152.5,155 147.5,155" fill="${colors.minuteHand}" stroke="#f59e0b" stroke-width="1.5" filter="url(#drop-shadow)"/>
         <line x1="150" y1="44" x2="150" y2="145" stroke="#b22234" stroke-width="2"/>
       </g>
       

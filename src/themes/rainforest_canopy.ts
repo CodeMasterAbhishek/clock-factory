@@ -213,9 +213,9 @@ export const rainforest_canopyTheme: ClockThemeRenderer = {
         <!-- Second Hand: Tropical Toucan-Orange Needle -->
         ${options.showSeconds !== false ? `
         <g transform="rotate(${time.secondAngle} 150 150)">
-          <line x1="150" y1="172" x2="150" y2="16" stroke="#f97316" stroke-width="1.6"/>
-          <circle cx="150" cy="16" r="3.5" fill="#f97316" stroke="#ffffff" stroke-width="0.8"/>
-          <circle cx="150" cy="150" r="4" fill="#f97316"/>
+          <line x1="150" y1="172" x2="150" y2="16" stroke="${colors.secondHand}" stroke-width="1.6"/>
+          <circle cx="150" cy="16" r="3.5" fill="${colors.secondHand}" stroke="#ffffff" stroke-width="0.8"/>
+          <circle cx="150" cy="150" r="4" fill="${colors.secondHand}"/>
         </g>
         ` : ''}
 

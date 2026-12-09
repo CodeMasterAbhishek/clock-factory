@@ -74,19 +74,19 @@ export const israelTheme: ClockThemeRenderer = {
     const showSeconds = options.showSeconds !== false;
     return `
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="144,70 156,70 152,154 148,154" fill="#0038b8" filter="url(#drop-shadow)"/>
+        <polygon points="144,70 156,70 152,154 148,154" fill="${colors.hourHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="76" x2="150" y2="145" stroke="#ffffff" stroke-width="2"/>
       </g>
       
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="145,38 155,38 152,155 148,155" fill="#0038b8" filter="url(#drop-shadow)"/>
+        <polygon points="145,38 155,38 152,155 148,155" fill="${colors.minuteHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="44" x2="150" y2="145" stroke="#ffffff" stroke-width="2"/>
       </g>
       
       ${showSeconds ? `
       <g class="hand second-hand" transform="rotate(${time.secondAngle} 150 150)">
-        <line x1="150" y1="18" x2="150" y2="182" stroke="#0038b8" stroke-width="2.5"/>
-        <circle cx="150" cy="55" r="5" fill="#ffffff" stroke="#0038b8" stroke-width="1.5"/>
+        <line x1="150" y1="18" x2="150" y2="182" stroke="${colors.secondHand}" stroke-width="2.5"/>
+        <circle cx="150" cy="55" r="5" fill="#ffffff" stroke="${colors.secondHand}" stroke-width="1.5"/>
       </g>
       ` : ''}
       

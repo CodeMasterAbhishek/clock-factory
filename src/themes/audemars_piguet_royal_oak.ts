@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const audemars_piguet_royal_oakTheme: ClockThemeRenderer = {
   name: 'Audemars Piguet Royal Oak',
-  description: 'Iconic octagonal bezel with hexagonal screws and tapisserie dial',
+  description: 'Octagonal bezel sports watch tribute with hexagonal screws and tapisserie dial',
   defaultColors: {
     face: '#1a1f24', // Dark blue/grey
     dialBorder: '#c0c0c0',
@@ -84,11 +84,11 @@ export const audemars_piguet_royal_oakTheme: ClockThemeRenderer = {
       
       <!-- Date Window at 3 o'clock -->
       <rect x="235" y="140" width="18" height="20" fill="${colors.face}" stroke="#c0c0c0" stroke-width="1"/>
-      <text x="244" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="10" fill="#ffffff">8</text>
+      <text x="244" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="10" fill="#ffffff">${time.date ?? 8}</text>
       
-      <!-- Logo and Text -->
-      <text x="150" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" letter-spacing="1">AP</text>
-      <text x="150" y="98" text-anchor="middle" font-family="'Times New Roman', serif" font-size="7" fill="#ffffff" letter-spacing="0.5">AUDEMARS PIGUET</text>
+      <!-- Label and Text -->
+      <text x="150" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" letter-spacing="1">RO</text>
+      <text x="150" y="98" text-anchor="middle" font-family="'Times New Roman', serif" font-size="7" fill="#ffffff" letter-spacing="0.8">ROYAL OCTAGON</text>
       <text x="150" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff">AUTOMATIC</text>
       <text x="150" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#888888">SWISS MADE</text>
     `;

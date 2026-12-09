@@ -48,6 +48,15 @@ export const australiaTheme: ClockThemeRenderer = {
     const labelText = options.label || 'AUSTRALIA · SYDNEY';
 
     return `
+      <defs>
+        <filter id="lume-glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+          <feGaussianBlur stdDeviation="2" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
       
       <!-- Deep Southern Ocean Blue Dial & Gold Bezel -->
       <circle cx="150" cy="150" r="147" fill="#000033" stroke="#ffd700" stroke-width="4"/>
@@ -73,13 +82,13 @@ export const australiaTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Golden Wattle Sword) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="145.5,72 154.5,72 151.5,155 148.5,155" fill="#ffd700" filter="url(#drop-shadow)"/>
+        <polygon points="145.5,72 154.5,72 151.5,155 148.5,155" fill="${colors.hourHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="78" x2="150" y2="145" stroke="#000055" stroke-width="1.8"/>
       </g>
       
       <!-- Minute Hand (Golden Wattle Sword) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="146,38 154,38 151.5,155 148.5,155" fill="#ffd700" filter="url(#drop-shadow)"/>
+        <polygon points="146,38 154,38 151.5,155 148.5,155" fill="${colors.minuteHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="44" x2="150" y2="145" stroke="#000055" stroke-width="1.8"/>
       </g>
       

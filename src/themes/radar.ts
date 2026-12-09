@@ -13,7 +13,11 @@ export const radarTheme: ClockThemeRenderer = {
         }
     
     return `
-      
+      <defs>
+        <filter id="blur_filter" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+          <feGaussianBlur stdDeviation="2"/>
+        </filter>
+      </defs>
       
       <!-- Radar Background -->
       <circle cx="150" cy="150" r="145" fill="#064e3b" stroke="#10b981" stroke-width="2"/>

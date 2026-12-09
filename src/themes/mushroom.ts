@@ -202,24 +202,24 @@ export const mushroomTheme: ClockThemeRenderer = {
       <g filter="url(#mush_hand_shadow)">
         <!-- Hour Hand: Antique Oak Leaf Spear -->
         <g transform="rotate(${time.hourAngle} 150 150)">
-          <path d="M 146.5 150 L 148 84 C 143 80 143 68 150 60 C 157 68 157 80 152 84 L 153.5 150 Z" fill="#78350f" stroke="#fef3c7" stroke-width="1.2"/>
+          <path d="M 146.5 150 L 148 84 C 143 80 143 68 150 60 C 157 68 157 80 152 84 L 153.5 150 Z" fill="${colors.hourHand}" stroke="#fef3c7" stroke-width="1.2"/>
           <circle cx="150" cy="72" r="3" fill="#f59e0b"/>
-          <circle cx="150" cy="162" r="4" fill="#78350f" stroke="#fef3c7" stroke-width="1"/>
+          <circle cx="150" cy="162" r="4" fill="${colors.hourHand}" stroke="#fef3c7" stroke-width="1"/>
         </g>
 
         <!-- Minute Hand: Slender Woodland Beech Spear -->
         <g transform="rotate(${time.minuteAngle} 150 150)">
-          <path d="M 147.5 150 L 148.5 48 C 145 42 145 30 150 22 C 155 30 155 42 151.5 48 L 152.5 150 Z" fill="#92400e" stroke="#fef3c7" stroke-width="1.2"/>
+          <path d="M 147.5 150 L 148.5 48 C 145 42 145 30 150 22 C 155 30 155 42 151.5 48 L 152.5 150 Z" fill="${colors.minuteHand}" stroke="#fef3c7" stroke-width="1.2"/>
           <circle cx="150" cy="34" r="2.6" fill="#fef08a"/>
-          <circle cx="150" cy="166" r="3.5" fill="#92400e" stroke="#fef3c7" stroke-width="1"/>
+          <circle cx="150" cy="166" r="3.5" fill="${colors.minuteHand}" stroke="#fef3c7" stroke-width="1"/>
         </g>
 
         <!-- Second Hand: Scarlet Amanita Needle with Mushroom Hub -->
         ${options.showSeconds !== false ? `
         <g transform="rotate(${time.secondAngle} 150 150)">
-          <line x1="150" y1="172" x2="150" y2="16" stroke="#dc2626" stroke-width="1.6"/>
-          <circle cx="150" cy="16" r="3.5" fill="#dc2626" stroke="#ffffff" stroke-width="0.8"/>
-          <circle cx="150" cy="150" r="4" fill="#dc2626"/>
+          <line x1="150" y1="172" x2="150" y2="16" stroke="${colors.secondHand}" stroke-width="1.6"/>
+          <circle cx="150" cy="16" r="3.5" fill="${colors.secondHand}" stroke="#ffffff" stroke-width="0.8"/>
+          <circle cx="150" cy="150" r="4" fill="${colors.secondHand}"/>
         </g>
         ` : ''}
 

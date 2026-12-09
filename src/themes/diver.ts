@@ -48,8 +48,23 @@ export const diverTheme: ClockThemeRenderer = {
     }
 
     const labelText = options.label || '300m / 1000ft';
+    const dialFill = options.faceColor ? colors.face : 'url(#ocean-gradient)';
 
     return `
+      <defs>
+        <radialGradient id="ocean-gradient" cx="50%" cy="45%" r="60%">
+          <stop offset="0%" stop-color="#0f2d4a"/>
+          <stop offset="65%" stop-color="${colors.face}"/>
+          <stop offset="100%" stop-color="#040911"/>
+        </radialGradient>
+        <filter id="lume-glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+          <feGaussianBlur stdDeviation="2" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
       
       <!-- Deep Sea Ceramic Bezel -->
       <circle cx="150" cy="150" r="147" fill="#0b1320" stroke="#334155" stroke-width="3"/>
@@ -59,7 +74,7 @@ export const diverTheme: ClockThemeRenderer = {
       <circle cx="150" cy="20" r="4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" filter="url(#lume-glow)"/>
 
       <!-- Inner Deep Blue Sunburst Dial -->
-      <circle cx="150" cy="150" r="126" fill="url(#ocean-gradient)"/>
+      <circle cx="150" cy="150" r="126" fill="${dialFill}"/>
       <circle cx="150" cy="150" r="124" fill="none" stroke="#1e293b" stroke-width="1"/>
 
       <!-- Lume Markers -->
@@ -77,8 +92,8 @@ export const diverTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Mercedes / Broad Arrow) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <rect x="146.5" y="80" width="7" height="75" rx="1.5" fill="#ffffff" filter="url(#drop-shadow)"/>
-        <circle cx="150" cy="90" r="8" fill="#ffffff" filter="url(#drop-shadow)"/>
+        <rect x="146.5" y="80" width="7" height="75" rx="1.5" fill="${colors.hourHand}" filter="url(#drop-shadow)"/>
+        <circle cx="150" cy="90" r="8" fill="${colors.hourHand}" filter="url(#drop-shadow)"/>
         <circle cx="150" cy="90" r="6" fill="${colors.hourTicks}" filter="url(#lume-glow)"/>
         <line x1="150" y1="84" x2="150" y2="96" stroke="#ffffff" stroke-width="1"/>
         <line x1="144" y1="90" x2="156" y2="90" stroke="#ffffff" stroke-width="1"/>
@@ -86,7 +101,7 @@ export const diverTheme: ClockThemeRenderer = {
       
       <!-- Minute Hand (Sword Hand) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="146,45 154,45 153,155 147,155" fill="#ffffff" filter="url(#drop-shadow)"/>
+        <polygon points="146,45 154,45 153,155 147,155" fill="${colors.minuteHand}" filter="url(#drop-shadow)"/>
         <polygon points="147.5,49 152.5,49 151.5,140 148.5,140" fill="${colors.hourTicks}" filter="url(#lume-glow)"/>
       </g>
       

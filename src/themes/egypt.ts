@@ -66,13 +66,13 @@ export const egyptTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Brushed Gold Syringe) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="145,72 155,72 152,154 148,154" fill="#d4af37" filter="url(#drop-shadow)"/>
+        <polygon points="145,72 155,72 152,154 148,154" fill="${colors.hourHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="58" x2="150" y2="72" stroke="#d4af37" stroke-width="2.2"/>
       </g>
       
       <!-- Minute Hand (Brushed Gold Syringe) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="145.5,38 154.5,38 152,155 148,155" fill="#d4af37" filter="url(#drop-shadow)"/>
+        <polygon points="145.5,38 154.5,38 152,155 148,155" fill="${colors.minuteHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="28" x2="150" y2="38" stroke="#d4af37" stroke-width="2.2"/>
       </g>
       

@@ -90,13 +90,13 @@ export const gshockTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Tactical Skeleton Sword) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="144,80 156,80 154,154 146,154" fill="#161b22" stroke="#ffffff" stroke-width="1.5" filter="url(#drop-shadow)"/>
+        <polygon points="144,80 156,80 154,154 146,154" fill="#161b22" stroke="${colors.hourHand}" stroke-width="1.5" filter="url(#drop-shadow)"/>
         <polygon points="146.5,84 153.5,84 152,120 148,120" fill="#f0883e" opacity="0.9"/>
       </g>
       
       <!-- Minute Hand (Tactical Long Sword) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="145,42 155,42 153.5,155 146.5,155" fill="#161b22" stroke="#ffffff" stroke-width="1.5" filter="url(#drop-shadow)"/>
+        <polygon points="145,42 155,42 153.5,155 146.5,155" fill="#161b22" stroke="${colors.minuteHand}" stroke-width="1.5" filter="url(#drop-shadow)"/>
         <polygon points="147,46 153,46 151.5,100 148.5,100" fill="#f0883e" opacity="0.9"/>
       </g>
       

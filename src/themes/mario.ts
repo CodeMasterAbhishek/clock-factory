@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const marioTheme: ClockThemeRenderer = {
   name: 'mario',
-  description: 'Super Mario Bros watch with Mushroom Kingdom sky blue dial, Super Star motif, and pixel brick chapter ring',
+  description: 'Retro 8-bit sky-blue platformer tribute watch with smiling star emblem and golden chapter indices',
   defaultColors: {
     face: '#5c94fc',
     dialBorder: '#e60012',
@@ -39,7 +39,7 @@ export const marioTheme: ClockThemeRenderer = {
       }
     }
 
-    const labelText = options.label || 'SUPER MARIO · MUSHROOM KINGDOM';
+    const labelText = options.label || 'RETRO · STAR KINGDOM';
 
     return `
       
@@ -54,7 +54,7 @@ export const marioTheme: ClockThemeRenderer = {
       <g class="ticks">${ticks}</g>
 
       <!-- High-Visibility Inscriptions -->
-      <text x="150" y="80" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="900" fill="#f8d800" stroke="#000000" stroke-width="0.8" letter-spacing="2.5">SUPER MARIO</text>
+      <text x="150" y="80" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="900" fill="#f8d800" stroke="#000000" stroke-width="0.8" letter-spacing="2.5">PIXEL STAR</text>
       <text x="150" y="226" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="800" fill="#ffffff" letter-spacing="1.5">${labelText}</text>
     `;
   },
@@ -64,21 +64,21 @@ export const marioTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Mario Red Pointer with Yellow Accent) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="144,70 156,70 152,154 148,154" fill="#e60012" stroke="#000000" stroke-width="1" filter="url(#drop-shadow)"/>
+        <polygon points="144,70 156,70 152,154 148,154" fill="${colors.hourHand}" stroke="#000000" stroke-width="1" filter="url(#drop-shadow)"/>
         <line x1="150" y1="76" x2="150" y2="145" stroke="#f8d800" stroke-width="2"/>
       </g>
       
       <!-- Minute Hand (Mario Red Pointer with Yellow Accent) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="145,38 155,38 152,155 148,155" fill="#e60012" stroke="#000000" stroke-width="1" filter="url(#drop-shadow)"/>
+        <polygon points="145,38 155,38 152,155 148,155" fill="${colors.minuteHand}" stroke="#000000" stroke-width="1" filter="url(#drop-shadow)"/>
         <line x1="150" y1="44" x2="150" y2="145" stroke="#f8d800" stroke-width="2"/>
       </g>
       
       ${showSeconds ? `
       <!-- Star Gold Second Hand -->
       <g class="hand second-hand" transform="rotate(${time.secondAngle} 150 150)">
-        <line x1="150" y1="18" x2="150" y2="182" stroke="#f8d800" stroke-width="2.5"/>
-        <circle cx="150" cy="55" r="5" fill="#f8d800" stroke="#000000" stroke-width="1"/>
+        <line x1="150" y1="18" x2="150" y2="182" stroke="${colors.secondHand}" stroke-width="2.5"/>
+        <circle cx="150" cy="55" r="5" fill="${colors.secondHand}" stroke="#000000" stroke-width="1"/>
       </g>
       ` : ''}
       

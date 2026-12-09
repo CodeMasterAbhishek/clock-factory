@@ -33,6 +33,22 @@ export const cyberpunkTheme: ClockThemeRenderer = {
     const labelText = options.label || 'CYBER//SYS.2088';
 
     return `
+      <defs>
+        <filter id="neon-glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="neon-glow-pink" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
       
       <!-- Glowing Outer Hexagon / Tech Rings -->
       <circle cx="150" cy="150" r="145" fill="${colors.face}" stroke="${colors.dialBorder}" stroke-width="2.5" filter="url(#neon-glow)"/>

@@ -83,12 +83,12 @@ export const argentinaTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Sky Blue Sword with Gold Center) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="145,72 155,72 152,154 148,154" fill="#74acdf" stroke="#f6b40e" stroke-width="1" filter="url(#drop-shadow)"/>
+        <polygon points="145,72 155,72 152,154 148,154" fill="${colors.hourHand}" stroke="#f6b40e" stroke-width="1" filter="url(#drop-shadow)"/>
       </g>
       
       <!-- Minute Hand (Sky Blue Sword with Gold Center) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="145.5,38 154.5,38 152,155 148,155" fill="#74acdf" stroke="#f6b40e" stroke-width="1" filter="url(#drop-shadow)"/>
+        <polygon points="145.5,38 154.5,38 152,155 148,155" fill="${colors.minuteHand}" stroke="#f6b40e" stroke-width="1" filter="url(#drop-shadow)"/>
       </g>
       
       ${showSeconds ? `

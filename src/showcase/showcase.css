@@ -41,7 +41,6 @@
 /* Zero transition on themes for instant, atomic 60fps switching without stutter */
 body,
 header.site-header,
-.clock-card,
 .card-image-container,
 .card-title,
 .chip,

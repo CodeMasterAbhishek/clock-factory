@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const rolex_submarinerTheme: ClockThemeRenderer = {
   name: 'Rolex Submariner',
-  description: 'Iconic dive watch with a black dial, mercedes hands, and a diver bezel',
+  description: 'Classic dive watch tribute with a black dial, mercedes hands, and rotating diver bezel',
   defaultColors: {
     face: '#121212',
     dialBorder: '#c0c0c0',
@@ -73,13 +73,13 @@ export const rolex_submarinerTheme: ClockThemeRenderer = {
       <!-- Hour Markers -->
       <g class="hour-markers">${dialMarkers}</g>
       
-      <!-- Logo and Text -->
-      <text x="150" y="80" text-anchor="middle" font-family="'Times New Roman', serif" font-size="12" font-weight="bold" fill="#ffffff">ROLEX</text>
-      <text x="150" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff">OYSTER PERPETUAL DATE</text>
-      <text x="150" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#ffffff">SUBMARINER</text>
+      <!-- Label and Text -->
+      <text x="150" y="80" text-anchor="middle" font-family="'Times New Roman', serif" font-size="11" font-weight="bold" fill="#ffffff" letter-spacing="1">CHRONOMETER</text>
+      <text x="150" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff">AUTOMATIC · SELF-WINDING</text>
+      <text x="150" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#ffffff" letter-spacing="1">DEEP DIVER</text>
       <text x="150" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#ffffff">1000ft = 300m</text>
-      <text x="150" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#ffffff">SUPERLATIVE CHRONOMETER</text>
-      <text x="150" y="227" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#ffffff">OFFICIALLY CERTIFIED</text>
+      <text x="150" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#ffffff">HIGH PRECISION DIVE INSTRUMENT</text>
+      <text x="150" y="227" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#ffffff">28,800 VPH</text>
       <text x="150" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#888888">SWISS MADE</text>
     `;
   },

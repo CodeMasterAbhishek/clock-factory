@@ -88,20 +88,20 @@ export const southAfricaTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Green Sword with Gold Outline) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="144,70 156,70 152,154 148,154" fill="#007749" stroke="#ffb81c" stroke-width="1.5" filter="url(#drop-shadow)"/>
+        <polygon points="144,70 156,70 152,154 148,154" fill="${colors.hourHand}" stroke="#ffb81c" stroke-width="1.5" filter="url(#drop-shadow)"/>
         <line x1="150" y1="76" x2="150" y2="145" stroke="#ffffff" stroke-width="2"/>
       </g>
       
       <!-- Minute Hand (Green Sword with Gold Outline) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="145,38 155,38 152,155 148,155" fill="#007749" stroke="#ffb81c" stroke-width="1.5" filter="url(#drop-shadow)"/>
+        <polygon points="145,38 155,38 152,155 148,155" fill="${colors.minuteHand}" stroke="#ffb81c" stroke-width="1.5" filter="url(#drop-shadow)"/>
         <line x1="150" y1="44" x2="150" y2="145" stroke="#ffffff" stroke-width="2"/>
       </g>
       
       ${showSeconds ? `
       <!-- Flag Red Second Hand -->
       <g class="hand second-hand" transform="rotate(${time.secondAngle} 150 150)">
-        <line x1="150" y1="18" x2="150" y2="182" stroke="#e03c31" stroke-width="2.5"/>
+        <line x1="150" y1="18" x2="150" y2="182" stroke="${colors.secondHand}" stroke-width="2.5"/>
         <circle cx="150" cy="55" r="5" fill="#ffb81c" stroke="#007749" stroke-width="1.2"/>
       </g>
       ` : ''}

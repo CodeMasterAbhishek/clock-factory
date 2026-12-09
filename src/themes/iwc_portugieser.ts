@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const iwc_portugieserTheme: ClockThemeRenderer = {
   name: 'IWC Portugieser',
-  description: 'Elegant chronometer with a clean silver dial, applied Arabic numerals and feuille (leaf) hands',
+  description: 'Classic dress chronometer tribute with a clean silver dial, applied Arabic numerals, and leaf hands',
   defaultColors: {
     face: '#fcfcfc', // Silver-plated dial
     dialBorder: '#d0d0d0', // Very thin polished bezel
@@ -81,9 +81,9 @@ export const iwc_portugieserTheme: ClockThemeRenderer = {
       <!-- Arabic Numerals -->
       <g class="hour-markers">${numbers}</g>
       
-      <!-- Logo and Text (Placed at 3 o'clock in chrono) -->
-      <text x="210" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#000000" letter-spacing="1">IWC</text>
-      <text x="210" y="153" text-anchor="middle" font-family="'Times New Roman', serif" font-size="6" fill="#000000">SCHAFFHAUSEN</text>
+      <!-- Label and Text (Placed at 3 o'clock in chrono) -->
+      <text x="210" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#000000" letter-spacing="1">PORTUGUESE</text>
+      <text x="210" y="153" text-anchor="middle" font-family="'Times New Roman', serif" font-size="6" fill="#000000">EDITION</text>
       
       <text x="90" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#000000">CHRONOGRAPH</text>
       <text x="90" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#000000">AUTOMATIC</text>
@@ -93,10 +93,11 @@ export const iwc_portugieserTheme: ClockThemeRenderer = {
   },
   renderHands(options: ClockOptions, colors: ThemeColors, time: TimeData): string {
     const showSeconds = options.showSeconds !== false;
+    const min30Angle = ((time.minutes % 30) + time.seconds / 60) * 12;
     
     return `
       <!-- Subdial Hands -->
-      <g transform="rotate(${time.minuteAngle} 150 95)"><line x1="150" y1="95" x2="150" y2="70" stroke="${colors.hourHand}" stroke-width="1"/></g>
+      <g transform="rotate(${min30Angle} 150 95)"><line x1="150" y1="95" x2="150" y2="70" stroke="${colors.hourHand}" stroke-width="1"/></g>
       <g transform="rotate(${time.secondAngle} 150 205)"><line x1="150" y1="205" x2="150" y2="180" stroke="${colors.hourHand}" stroke-width="1"/></g>
 
       <!-- Hour Hand (Feuille / Leaf shape) -->

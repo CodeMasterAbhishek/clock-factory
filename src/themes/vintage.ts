@@ -42,6 +42,14 @@ export const vintageTheme: ClockThemeRenderer = {
     const labelText = options.label || 'EST. 1892';
 
     return `
+      <defs>
+        <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f5d78e"/>
+          <stop offset="40%" stop-color="#b8860b"/>
+          <stop offset="75%" stop-color="${colors.dialBorder}"/>
+          <stop offset="100%" stop-color="#d4af37"/>
+        </linearGradient>
+      </defs>
       
       <!-- Antique Brass Bezel -->
       <circle cx="150" cy="150" r="147" fill="#4a2e12" stroke="url(#gold-gradient)" stroke-width="4"/>

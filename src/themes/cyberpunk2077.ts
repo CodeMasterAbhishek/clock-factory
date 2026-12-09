@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const cyberpunk2077Theme: ClockThemeRenderer = {
   name: 'cyberpunk2077',
-  description: 'Cyberpunk 2077 Night City watch with electric yellow dial, HUD target reticle, and Samurai cyber-skull emblem',
+  description: 'High-voltage yellow cybernetic HUD tribute watch with target reticle and cyber-skull emblem',
   defaultColors: {
     face: '#fcee09',
     dialBorder: '#0d0e12',
@@ -43,7 +43,7 @@ export const cyberpunk2077Theme: ClockThemeRenderer = {
       }
     }
 
-    const labelText = options.label || 'CYBERPUNK · NIGHT CITY 2077';
+    const labelText = options.label || 'CHROME · NIGHT RUNNER 2077';
 
     return `
       
@@ -58,7 +58,7 @@ export const cyberpunk2077Theme: ClockThemeRenderer = {
       <g class="ticks">${ticks}</g>
 
       <!-- High-Visibility Inscriptions -->
-      <text x="150" y="80" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#0d0e12" stroke="#fcee09" stroke-width="0.5" letter-spacing="2.5">CYBERPUNK 2077</text>
+      <text x="150" y="80" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" font-weight="900" fill="#0d0e12" stroke="#fcee09" stroke-width="0.5" letter-spacing="2.5">NIGHT RUNNER</text>
       <text x="150" y="226" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="800" fill="#0d0e12" letter-spacing="1.5">${labelText}</text>
     `;
   },
@@ -68,20 +68,20 @@ export const cyberpunk2077Theme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Angular Charcoal Pointer) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="144,70 156,70 152,154 148,154" fill="#0d0e12" filter="url(#drop-shadow)"/>
+        <polygon points="144,70 156,70 152,154 148,154" fill="${colors.hourHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="76" x2="150" y2="145" stroke="#00f0ff" stroke-width="2"/>
       </g>
       
       <!-- Minute Hand (Angular Charcoal Pointer) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="145,38 155,38 152,155 148,155" fill="#0d0e12" filter="url(#drop-shadow)"/>
+        <polygon points="145,38 155,38 152,155 148,155" fill="${colors.minuteHand}" filter="url(#drop-shadow)"/>
         <line x1="150" y1="44" x2="150" y2="145" stroke="#00f0ff" stroke-width="2"/>
       </g>
       
       ${showSeconds ? `
       <!-- Neon Pink Second Hand -->
       <g class="hand second-hand" transform="rotate(${time.secondAngle} 150 150)">
-        <line x1="150" y1="18" x2="150" y2="182" stroke="#ff0055" stroke-width="2.5"/>
+        <line x1="150" y1="18" x2="150" y2="182" stroke="${colors.secondHand}" stroke-width="2.5"/>
         <circle cx="150" cy="55" r="5" fill="#00f0ff" stroke="#0d0e12" stroke-width="1.2"/>
       </g>
       ` : ''}

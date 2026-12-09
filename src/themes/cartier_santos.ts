@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const cartier_santosTheme: ClockThemeRenderer = {
   name: 'Cartier Santos',
-  description: 'Classic square watch with rounded corners, 8 screws, and roman numerals',
+  description: 'Classic square dress watch tribute with rounded corners, 8 bezel screws, and Roman numerals',
   defaultColors: {
     face: '#f8f8f8', // Silver/white dial
     dialBorder: '#c0c0c0',
@@ -101,13 +101,9 @@ export const cartier_santosTheme: ClockThemeRenderer = {
       <!-- Roman Numerals -->
       <g class="numbers">${numbers}</g>
       
-      <!-- Logo and Text -->
-      <text x="150" y="80" text-anchor="middle" font-family="'Times New Roman', serif" font-size="12" font-weight="bold" fill="#000000" letter-spacing="1">CARTIER</text>
+      <!-- Label and Text -->
+      <text x="150" y="80" text-anchor="middle" font-family="'Times New Roman', serif" font-size="11" font-weight="bold" fill="#000000" letter-spacing="1.5">CLASSIQUE</text>
       <text x="150" y="235" text-anchor="middle" font-family="'Times New Roman', serif" font-size="5" fill="#000000">SWISS MADE</text>
-      
-      <!-- Hidden "CARTIER" signature in the VII or X numeral -->
-      <!-- Let's put a tiny "CARTIER" in the VII -->
-      <text x="110" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="2" fill="#000000" transform="rotate(-30 110 215)">CARTIER</text>
     `;
   },
   renderHands(options: ClockOptions, colors: ThemeColors, time: TimeData): string {

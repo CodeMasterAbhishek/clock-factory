@@ -1,22 +1,42 @@
-import { ClockOptions } from './types';
-export declare class AnalogClock extends HTMLElement {
+import { ClockOptions, TimeData } from './types';
+declare const BaseHTMLElement: typeof HTMLElement;
+export declare class AnalogClock extends BaseHTMLElement {
     private shadow;
     private container;
+    private styleTag;
+    private svgEl;
+    private dialLayer;
+    private handsLayer;
+    private overlayLayer;
     private animFrameId;
     private timerId;
     private lastRenderedMinute;
+    private lastDialMarkup;
+    private lastHandsMarkup;
+    private lastOverlayMarkup;
+    private lastThemeStyles;
+    private lastSize;
     private observer;
+    private visibilityHandler;
     private isVisible;
     static get observedAttributes(): string[];
     constructor();
     connectedCallback(): void;
     disconnectedCallback(): void;
-    private setupIntersectionObserver;
-    private cleanupIntersectionObserver;
-    attributeChangedCallback(_name: string, oldValue: string | null, newValue: string | null): void;
+    private setupObservers;
+    private cleanupObservers;
+    attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void;
+    private parseBoolAttr;
     getOptions(): ClockOptions;
+    getTime(): TimeData;
+    setTheme(name: string): void;
+    setTimezone(tz: string): void;
     private updateStyles;
+    private shouldRun;
+    private syncClockLoop;
+    private startLoop;
     startClock(): void;
     stopClock(): void;
     render(): void;
 }
+export {};

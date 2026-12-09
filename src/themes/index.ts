@@ -1,4 +1,11 @@
 import { ClockThemeRenderer } from '../types';
+import {
+  builtInThemes,
+  registerBuiltInThemes,
+  getTheme,
+  registerTheme,
+  getAvailableThemes
+} from './registry';
 
 import { alienTheme } from './alien';
 import { argentinaTheme } from './argentina';
@@ -133,7 +140,7 @@ import { volcanoTheme } from './volcano';
 import { warpTheme } from './warp';
 import { waterfallTheme } from './waterfall';
 
-export const builtInThemes: Record<string, ClockThemeRenderer> = {
+const allBuiltInThemes: Record<string, ClockThemeRenderer> = {
   'alien': alienTheme,
   'argentina': argentinaTheme,
   'audemars_piguet_royal_oak': audemars_piguet_royal_oakTheme,
@@ -332,32 +339,14 @@ export const builtInThemes: Record<string, ClockThemeRenderer> = {
   'waterfall': waterfallTheme,
 };
 
-const customThemes: Record<string, ClockThemeRenderer> = {};
+registerBuiltInThemes(allBuiltInThemes);
 
-export function getTheme(themeName?: string): ClockThemeRenderer {
-  const name = (themeName || 'swiss').toLowerCase().trim();
-  if (customThemes[name]) {
-    return customThemes[name];
-  }
-  if (builtInThemes[name]) {
-    return builtInThemes[name];
-  }
-  // Try replacing hyphen/underscore
-  const alt1 = name.replace(/-/g, '_');
-  if (builtInThemes[alt1]) return builtInThemes[alt1];
-  const alt2 = name.replace(/_/g, '-');
-  if (builtInThemes[alt2]) return builtInThemes[alt2];
-
-  return swissTheme;
-}
-
-export function registerTheme(theme: ClockThemeRenderer): void {
-  customThemes[theme.name.toLowerCase().trim()] = theme;
-}
-
-export function getAvailableThemes(): string[] {
-  return [...Object.keys(builtInThemes), ...Object.keys(customThemes)];
-}
+export {
+  builtInThemes,
+  getTheme,
+  registerTheme,
+  getAvailableThemes
+};
 
 export {
   alienTheme,

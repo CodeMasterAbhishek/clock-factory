@@ -43,6 +43,14 @@ export const luxuryTheme: ClockThemeRenderer = {
     const labelText = options.label || 'CHRONOMETER';
 
     return `
+      <defs>
+        <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="35%" stop-color="${colors.dialBorder}"/>
+          <stop offset="70%" stop-color="#926f1b"/>
+          <stop offset="100%" stop-color="#f3d97d"/>
+        </linearGradient>
+      </defs>
       
       <!-- Bezel with Gold Gradient -->
       <circle cx="150" cy="150" r="146" fill="#0d0f14" stroke="url(#gold-gradient)" stroke-width="5"/>

@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const pokemonTheme: ClockThemeRenderer = {
   name: 'pokemon',
-  description: 'Pokémon Pokéball watch with red & white split dial, central release button hub, and Pikachu lightning bolt second hand',
+  description: 'Split red-and-white sphere tribute watch with central button hub and electric lightning bolt second hand',
   defaultColors: {
     face: '#ffffff',
     dialBorder: '#222222',
@@ -41,7 +41,7 @@ export const pokemonTheme: ClockThemeRenderer = {
       }
     }
 
-    const labelText = options.label || 'POKÉMON · GOTTA CATCH \'EM ALL!';
+    const labelText = options.label || 'ELECTRIC · CAPTURE EDITION';
 
     return `
       
@@ -55,7 +55,7 @@ export const pokemonTheme: ClockThemeRenderer = {
       <g class="ticks">${ticks}</g>
 
       <!-- High-Visibility Inscriptions -->
-      <text x="150" y="80" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="900" fill="#ffffff" stroke="#222222" stroke-width="0.8" letter-spacing="3">POKÉMON</text>
+      <text x="150" y="80" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="900" fill="#ffffff" stroke="#222222" stroke-width="0.8" letter-spacing="3">VOLT SPHERE</text>
       <text x="150" y="226" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="800" fill="#222222" letter-spacing="1.5">${labelText}</text>
     `;
   },
@@ -65,18 +65,18 @@ export const pokemonTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Charcoal Black Pointer) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="144,70 156,70 152,154 148,154" fill="#222222" stroke="#ffffff" stroke-width="1.2" filter="url(#drop-shadow)"/>
+        <polygon points="144,70 156,70 152,154 148,154" fill="${colors.hourHand}" stroke="#ffffff" stroke-width="1.2" filter="url(#drop-shadow)"/>
       </g>
       
       <!-- Minute Hand (Charcoal Black Pointer) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="145,38 155,38 152,155 148,155" fill="#222222" stroke="#ffffff" stroke-width="1.2" filter="url(#drop-shadow)"/>
+        <polygon points="145,38 155,38 152,155 148,155" fill="${colors.minuteHand}" stroke="#ffffff" stroke-width="1.2" filter="url(#drop-shadow)"/>
       </g>
       
       ${showSeconds ? `
       <!-- Pikachu Yellow Lightning Bolt Second Hand -->
       <g class="hand second-hand" transform="rotate(${time.secondAngle} 150 150)">
-        <polygon points="150,18 154,50 148,50 152,80 147,80 153,180 147,180" fill="#ffde00" stroke="#222222" stroke-width="0.8"/>
+        <polygon points="150,18 154,50 148,50 152,80 147,80 153,180 147,180" fill="${colors.secondHand}" stroke="#222222" stroke-width="0.8"/>
       </g>
       ` : ''}
       

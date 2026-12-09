@@ -208,9 +208,9 @@ export const cottagecoreTheme: ClockThemeRenderer = {
         <!-- Second Hand: Slender Rose Thorn Second Needle with Daisy Hub -->
         ${options.showSeconds !== false ? `
         <g transform="rotate(${time.secondAngle} 150 150)">
-          <line x1="150" y1="172" x2="150" y2="20" stroke="#dc2626" stroke-width="1.6"/>
-          <circle cx="150" cy="20" r="3.5" fill="#dc2626" stroke="#ffffff" stroke-width="0.8"/>
-          <circle cx="150" cy="150" r="4" fill="#dc2626"/>
+          <line x1="150" y1="172" x2="150" y2="20" stroke="${colors.secondHand}" stroke-width="1.6"/>
+          <circle cx="150" cy="20" r="3.5" fill="${colors.secondHand}" stroke="#ffffff" stroke-width="0.8"/>
+          <circle cx="150" cy="150" r="4" fill="${colors.secondHand}"/>
         </g>
         ` : ''}
 

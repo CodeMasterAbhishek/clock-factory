@@ -110,20 +110,20 @@ export const holoTheme: ClockThemeRenderer = {
       <g filter="url(#hand_shadow)">
         <!-- Hour Hand: Neon Magenta Holo Needle -->
         <g transform="rotate(${time.hourAngle} 150 150)">
-          <polygon points="146,150 154,150 150,68" fill="#f0abfc" stroke="#ffffff" stroke-width="1.2"/>
+          <polygon points="146,150 154,150 150,68" fill="${colors.hourHand}" stroke="#ffffff" stroke-width="1.2"/>
           <circle cx="150" cy="68" r="3.5" fill="#f472b6"/>
         </g>
         <!-- Minute Hand: Cyan Laser Spear -->
         <g transform="rotate(${time.minuteAngle} 150 150)">
-          <polygon points="147,150 153,150 150,30" fill="#22d3ee" stroke="#ffffff" stroke-width="1.2"/>
+          <polygon points="147,150 153,150 150,30" fill="${colors.minuteHand}" stroke="#ffffff" stroke-width="1.2"/>
           <circle cx="150" cy="30" r="3" fill="#67e8f9"/>
         </g>
         ${options.showSeconds !== false ? `
         <!-- Second Hand: High-Tech Dotted Pulse Beam -->
         <g transform="rotate(${time.secondAngle} 150 150)">
-          <line x1="150" y1="165" x2="150" y2="18" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 3"/>
-          <circle cx="150" cy="18" r="3.5" fill="#38bdf8" stroke="#ffffff" stroke-width="0.8"/>
-          <circle cx="150" cy="150" r="3" fill="#38bdf8"/>
+          <line x1="150" y1="165" x2="150" y2="18" stroke="${colors.secondHand}" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <circle cx="150" cy="18" r="3.5" fill="${colors.secondHand}" stroke="#ffffff" stroke-width="0.8"/>
+          <circle cx="150" cy="150" r="3" fill="${colors.secondHand}"/>
         </g>
         ` : ''}
         <circle cx="150" cy="150" r="5.5" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5"/>

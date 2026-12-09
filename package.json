@@ -3,7 +3,7 @@
   "version": "1.1.5",
   "description": "Universal, multi-theme Analog Clock Web Component library for HTML, React, Vue, Svelte, and modern web apps.",
   "author": "CodeMasterAbhishek",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://codemasterabhishek.github.io/clock-factory/",
   "repository": {
     "type": "git",
@@ -28,6 +28,16 @@
     "svg-clock"
   ],
   "type": "module",
+  "sideEffects": [
+    "./src/index.ts",
+    "./src/core.ts",
+    "./src/themes/index.ts",
+    "./dist/index.js",
+    "./dist/index.cjs",
+    "./dist/core*.js",
+    "./dist/core*.cjs",
+    "./dist/analog-clock.min.js"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -36,6 +46,16 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js",
+      "require": "./dist/core.cjs"
+    },
+    "./themes/*": {
+      "types": "./dist/themes/*.d.ts",
+      "import": "./dist/themes/*.js",
+      "require": "./dist/themes/*.cjs"
     },
     "./bundle": "./dist/analog-clock.min.js"
   },
@@ -51,13 +71,13 @@
     "build:bundle": "vite build --mode bundle",
     "build:types": "tsc --emitDeclarationOnly",
     "build": "npm run build:lib && npm run build:bundle && npm run build:types",
+    "test": "node --test tests/*.test.mjs",
     "prepublishOnly": "npm run build",
     "preview": "vite preview"
   },
   "devDependencies": {
     "@types/node": "^22.13.4",
-    "d3-geo": "^3.1.1",
     "typescript": "^5.7.3",
-    "vite": "^6.1.1"
+    "vite": "^6.4.6"
   }
 }

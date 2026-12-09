@@ -5,7 +5,10 @@ function initShowcase() {
   const filterChips = document.querySelectorAll('.filters .chip');
 
   // 1. Instant Dark / Light Theme Toggle
-  const savedTheme = localStorage.getItem('cf_theme') || 'light';
+  let savedTheme = 'light';
+  try {
+    savedTheme = localStorage.getItem('cf_theme') || 'light';
+  } catch {}
   document.documentElement.setAttribute('data-theme', savedTheme);
 
   if (themeToggle) {
@@ -13,7 +16,9 @@ function initShowcase() {
       const current = document.documentElement.getAttribute('data-theme') || 'light';
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('cf_theme', next);
+      try {
+        localStorage.setItem('cf_theme', next);
+      } catch {}
     });
   }
 
@@ -104,18 +109,23 @@ function initShowcase() {
       modalSizeSlider.value = '320';
     }
 
+    modalBackdrop.classList.add('active');
+    modalBackdrop.style.display = 'flex';
+    modalBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
     updateModalTitle(customTitle);
     updateModalClock();
     if (modalClock && modalClock.startClock) modalClock.startClock();
-    modalBackdrop.classList.add('active');
-    modalBackdrop.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
+    document.getElementById('modal-close-btn')?.focus();
   }
 
   function closeModal() {
     if (!modalBackdrop) return;
+    if (modalClock && modalClock.stopClock) modalClock.stopClock();
     modalBackdrop.classList.remove('active');
     modalBackdrop.style.display = 'none';
+    modalBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -174,6 +184,7 @@ function initShowcase() {
     if (timezone) attrs += ` timezone="${timezone}"`;
     if (size !== '320px') attrs += ` size="${size}"`;
     if (isSmooth) attrs += ` smooth`;
+    else attrs += ` smooth="false"`;
     if (!showSeconds) attrs += ` show-seconds="false"`;
 
     const langLabel = document.getElementById('modalCodeLang');
@@ -218,7 +229,8 @@ const clock = createClock('#clock-container', {
   theme: '${theme}',
   timezone: ${timezone ? `'${timezone}'` : 'undefined'},
   size: '${size}',
-  smooth: ${isSmooth}
+  smooth: ${isSmooth},
+  showSeconds: ${showSeconds}
 });`;
     }
 
@@ -251,7 +263,8 @@ const clock = createClock('#clock-container', {
   // Copy Code Button
   if (modalCopyBtn) {
     modalCopyBtn.addEventListener('click', () => {
-      const code = modalCodeDisplay.textContent || '';
+      const code = modalCodeDisplay?.textContent || '';
+      if (!navigator.clipboard?.writeText) return;
       navigator.clipboard.writeText(code).then(() => {
         const copyText = modalCopyBtn.querySelector('.copy-text');
         modalCopyBtn.classList.add('copied');
@@ -260,7 +273,7 @@ const clock = createClock('#clock-container', {
           modalCopyBtn.classList.remove('copied');
           if (copyText) copyText.textContent = 'Copy';
         }, 2000);
-      });
+      }).catch(() => {});
     });
   }
 }

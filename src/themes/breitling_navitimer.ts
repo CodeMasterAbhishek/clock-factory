@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const breitling_navitimerTheme: ClockThemeRenderer = {
   name: 'Breitling Navitimer',
-  description: 'Legendary aviation chronograph with a complex slide rule bezel and three sub-dials',
+  description: 'Aviation chronograph tribute with a complex slide rule bezel and three sub-dials',
   defaultColors: {
     face: '#1a1a1a', // Black dial
     dialBorder: '#c0c0c0',
@@ -85,41 +85,41 @@ export const breitling_navitimerTheme: ClockThemeRenderer = {
       <g class="hour-markers">${numbers}</g>
       
       <!-- Logo and Text -->
-      <!-- Breitling Wings -->
+      <!-- Aviation Wings Emblem -->
       <path d="M 140 75 Q 145 65 150 70 Q 155 65 160 75 Q 155 80 150 85 Q 145 80 140 75 Z" fill="#d4af37"/>
-      <text x="150" y="98" text-anchor="middle" font-family="'Times New Roman', serif" font-size="10" font-weight="bold" fill="#ffffff" letter-spacing="1">BREITLING</text>
+      <text x="150" y="98" text-anchor="middle" font-family="'Times New Roman', serif" font-size="10" font-weight="bold" fill="#ffffff" letter-spacing="1">AVIATOR</text>
       <text x="150" y="108" text-anchor="middle" font-family="'Times New Roman', serif" font-size="6" fill="#ffffff">1884</text>
-      <text x="150" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" font-style="italic" fill="#ffffff">NAVITIMER</text>
+      <text x="150" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" font-style="italic" fill="#ffffff">SLIDE RULE</text>
       
       <text x="150" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="4" fill="#ffffff">SWISS MADE</text>
     `;
   },
   renderHands(options: ClockOptions, colors: ThemeColors, time: TimeData): string {
     const showSeconds = options.showSeconds !== false;
+    const min30Angle = ((time.minutes % 30) + time.seconds / 60) * 12;
     
     return `
       <!-- Subdial Hands -->
       <g transform="rotate(${time.secondAngle} 95 150)"><line x1="95" y1="150" x2="95" y2="135" stroke="#000" stroke-width="1.5"/></g>
-      <g transform="rotate(${time.minuteAngle} 205 150)"><line x1="205" y1="150" x2="205" y2="135" stroke="#000" stroke-width="1.5"/></g>
-      <g transform="rotate(${time.hourAngle * 2} 150 205)"><line x1="150" y1="205" x2="150" y2="190" stroke="#000" stroke-width="1.5"/></g>
+      <g transform="rotate(${min30Angle} 205 150)"><line x1="205" y1="150" x2="205" y2="135" stroke="#000" stroke-width="1.5"/></g>
+      <g transform="rotate(${time.hourAngle} 150 205)"><line x1="150" y1="205" x2="150" y2="190" stroke="#000" stroke-width="1.5"/></g>
 
       <!-- Hour Hand (Sword) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="150,75 146,85 146,155 154,155 154,85" fill="#ffffff" stroke="#c0c0c0" stroke-width="1"/>
+        <polygon points="150,75 146,85 146,155 154,155 154,85" fill="${colors.hourHand}" stroke="#c0c0c0" stroke-width="1"/>
       </g>
       
       <!-- Minute Hand (Sword) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="150,35 146,45 146,155 154,155 154,45" fill="#ffffff" stroke="#c0c0c0" stroke-width="1"/>
+        <polygon points="150,35 146,45 146,155 154,155 154,45" fill="${colors.minuteHand}" stroke="#c0c0c0" stroke-width="1"/>
       </g>
       
       ${showSeconds ? `
-      <!-- Chrono Second Hand with B Logo Counterweight -->
+      <!-- Chrono Second Hand with Diamond Counterweight -->
       <g class="hand second-hand" transform="rotate(${time.secondAngle} 150 150)">
         <line x1="150" y1="185" x2="150" y2="35" stroke="${colors.secondHand}" stroke-width="1.5"/>
         <polygon points="150,30 148,40 152,40" fill="${colors.secondHand}"/>
-        <!-- B anchor counterweight -->
-        <text x="150" y="178" text-anchor="middle" font-family="'Times New Roman', serif" font-weight="bold" font-size="10" fill="${colors.secondHand}" transform="rotate(180 150 175)">B</text>
+        <circle cx="150" cy="175" r="3" fill="${colors.secondHand}"/>
       </g>
       ` : ''}
       

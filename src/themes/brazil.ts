@@ -73,12 +73,12 @@ export const brazilTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Canary Yellow Sword with Blue Trim) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <polygon points="145,72 155,72 152,154 148,154" fill="#fedd00" stroke="#012169" stroke-width="1.5" filter="url(#drop-shadow)"/>
+        <polygon points="145,72 155,72 152,154 148,154" fill="${colors.hourHand}" stroke="#012169" stroke-width="1.5" filter="url(#drop-shadow)"/>
       </g>
       
       <!-- Minute Hand (Canary Yellow Sword with Blue Trim) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <polygon points="145.5,38 154.5,38 152,155 148,155" fill="#fedd00" stroke="#012169" stroke-width="1.5" filter="url(#drop-shadow)"/>
+        <polygon points="145.5,38 154.5,38 152,155 148,155" fill="${colors.minuteHand}" stroke="#012169" stroke-width="1.5" filter="url(#drop-shadow)"/>
       </g>
       
       ${showSeconds ? `

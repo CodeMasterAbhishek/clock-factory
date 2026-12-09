@@ -1,8 +1,61 @@
 import { TimeData } from '../types';
 
+const MAX_FORMATTER_CACHE = 100;
+const timezoneFormatterCache = new Map<string, Intl.DateTimeFormat>();
+const localDateFormatter = new Intl.DateTimeFormat('en-US', {
+  weekday: 'short',
+  month: 'short'
+});
+
+let cachedLocalDateKey = '';
+let cachedLocalDayName = '';
+let cachedLocalMonthName = '';
+
+function getLocalDayMonth(now: Date): { dayName: string; monthName: string } {
+  const key = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+  if (key !== cachedLocalDateKey) {
+    const parts = localDateFormatter.formatToParts(now);
+    let weekday = '';
+    let month = '';
+    for (const p of parts) {
+      if (p.type === 'weekday') weekday = p.value;
+      else if (p.type === 'month') month = p.value;
+    }
+    cachedLocalDateKey = key;
+    cachedLocalDayName = weekday;
+    cachedLocalMonthName = month;
+  }
+  return { dayName: cachedLocalDayName, monthName: cachedLocalMonthName };
+}
+
+function getTimezoneFormatter(timezone: string): Intl.DateTimeFormat {
+  const cached = timezoneFormatterCache.get(timezone);
+  if (cached) return cached;
+
+  const dtf = new Intl.DateTimeFormat('en-US', {
+    timeZone: timezone,
+    hour: 'numeric',
+    minute: 'numeric',
+    second: 'numeric',
+    fractionalSecondDigits: 3,
+    hour12: false,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    timeZoneName: 'short'
+  } as Intl.DateTimeFormatOptions);
+
+  if (timezoneFormatterCache.size >= MAX_FORMATTER_CACHE) {
+    const oldest = timezoneFormatterCache.keys().next().value;
+    if (oldest !== undefined) timezoneFormatterCache.delete(oldest);
+  }
+  timezoneFormatterCache.set(timezone, dtf);
+  return dtf;
+}
+
 export function getTimeData(timezone?: string, smooth: boolean = true): TimeData {
   const now = new Date();
-  
+
   let hours = now.getHours();
   let minutes = now.getMinutes();
   let seconds = now.getSeconds();
@@ -12,21 +65,10 @@ export function getTimeData(timezone?: string, smooth: boolean = true): TimeData
   let monthName = '';
   let timezoneName = '';
 
-  if (timezone && timezone.trim() !== '') {
+  const trimmedTz = typeof timezone === 'string' ? timezone.trim() : '';
+  if (trimmedTz !== '') {
     try {
-      const dtf = new Intl.DateTimeFormat('en-US', {
-        timeZone: timezone,
-        hour: 'numeric',
-        minute: 'numeric',
-        second: 'numeric',
-        fractionalSecondDigits: 3,
-        hour12: false,
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-        timeZoneName: 'short'
-      } as any);
-
+      const dtf = getTimezoneFormatter(trimmedTz);
       const parts = dtf.formatToParts(now);
       const partMap: Record<string, string> = {};
       for (const p of parts) {
@@ -53,15 +95,17 @@ export function getTimeData(timezone?: string, smooth: boolean = true): TimeData
       }
       dayName = partMap.weekday || '';
       monthName = partMap.month || '';
-      timezoneName = partMap.timeZoneName || timezone;
+      timezoneName = partMap.timeZoneName || trimmedTz;
     } catch {
-      dayName = now.toLocaleDateString('en-US', { weekday: 'short' });
-      monthName = now.toLocaleDateString('en-US', { month: 'short' });
+      const local = getLocalDayMonth(now);
+      dayName = local.dayName;
+      monthName = local.monthName;
       timezoneName = 'Local';
     }
   } else {
-    dayName = now.toLocaleDateString('en-US', { weekday: 'short' });
-    monthName = now.toLocaleDateString('en-US', { month: 'short' });
+    const local = getLocalDayMonth(now);
+    dayName = local.dayName;
+    monthName = local.monthName;
     timezoneName = 'Local';
   }
 

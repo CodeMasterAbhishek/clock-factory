@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const rolex_daytonaTheme: ClockThemeRenderer = {
   name: 'Rolex Daytona',
-  description: 'Legendary chronograph with a tachymetric scale bezel and three sub-dials',
+  description: 'Motorsport chronograph tribute with a tachymetric scale bezel and three sub-dials',
   defaultColors: {
     face: '#ffffff',
     dialBorder: '#c0c0c0',
@@ -87,23 +87,24 @@ export const rolex_daytonaTheme: ClockThemeRenderer = {
       <!-- Hour Markers -->
       <g class="hour-markers">${dialMarkers}</g>
       
-      <!-- Logo and Text -->
-      <text x="150" y="70" text-anchor="middle" font-family="'Times New Roman', serif" font-size="12" font-weight="bold" fill="#000000">ROLEX</text>
-      <text x="150" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#000000">OYSTER PERPETUAL</text>
-      <text x="150" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#000000">SUPERLATIVE CHRONOMETER</text>
-      <text x="150" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#000000">OFFICIALLY CERTIFIED</text>
-      <text x="150" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="${colors.accent}">DAYTONA</text>
+      <!-- Label and Text -->
+      <text x="150" y="70" text-anchor="middle" font-family="'Times New Roman', serif" font-size="11" font-weight="bold" fill="#000000" letter-spacing="1">CHRONO</text>
+      <text x="150" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#000000">PERPETUAL AUTOMATIC</text>
+      <text x="150" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#000000">PRECISION INSTRUMENT</text>
+      <text x="150" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#000000">OFFICIALLY TESTED</text>
+      <text x="150" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="${colors.accent}">COSMOGRAPH</text>
       <text x="150" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#000000">SWISS MADE</text>
     `;
   },
   renderHands(options: ClockOptions, colors: ThemeColors, time: TimeData): string {
     const showSeconds = options.showSeconds !== false;
+    const min30Angle = ((time.minutes % 30) + time.seconds / 60) * 12;
     // For a chronograph, the central second hand usually stays at 12 unless timing. We'll use the small subdial at 6 for running seconds, and let the main second hand act like a regular second hand for the sake of the clock widget.
     
     return `
       <!-- Subdial Hands -->
-      <g transform="rotate(${time.hourAngle * 2} 100 150)"><line x1="100" y1="150" x2="100" y2="135" stroke="#000" stroke-width="1.5"/></g>
-      <g transform="rotate(${time.minuteAngle} 200 150)"><line x1="200" y1="150" x2="200" y2="135" stroke="#000" stroke-width="1.5"/></g>
+      <g transform="rotate(${time.hourAngle} 100 150)"><line x1="100" y1="150" x2="100" y2="135" stroke="#000" stroke-width="1.5"/></g>
+      <g transform="rotate(${min30Angle} 200 150)"><line x1="200" y1="150" x2="200" y2="135" stroke="#000" stroke-width="1.5"/></g>
       <g transform="rotate(${time.secondAngle} 150 205)"><line x1="150" y1="205" x2="150" y2="190" stroke="#000" stroke-width="1.5"/></g>
 
       <!-- Hour Hand (Baton) -->

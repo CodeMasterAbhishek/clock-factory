@@ -30,6 +30,15 @@ export const matrixTheme: ClockThemeRenderer = {
     const labelText = options.label || 'ROOT@SYSTEM:~$';
 
     return `
+      <defs>
+        <filter id="matrix-glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+          <feGaussianBlur stdDeviation="2.2" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
       <!-- Terminal Frame -->
       <circle cx="150" cy="150" r="145" fill="${colors.face}" stroke="${colors.dialBorder}" stroke-width="2.5" filter="url(#matrix-glow)"/>
       <circle cx="150" cy="150" r="140" fill="none" stroke="#003b14" stroke-width="1.5"/>

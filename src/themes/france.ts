@@ -75,14 +75,14 @@ export const franceTheme: ClockThemeRenderer = {
     return `
       <!-- Hour Hand (Crisp White Breguet Moon Hand) -->
       <g class="hand hour-hand" transform="rotate(${time.hourAngle} 150 150)">
-        <line x1="150" y1="75" x2="150" y2="150" stroke="#ffffff" stroke-width="3.5" filter="url(#drop-shadow)"/>
-        <circle cx="150" cy="92" r="7.5" fill="#001a3d" stroke="#ffffff" stroke-width="2.5"/>
+        <line x1="150" y1="75" x2="150" y2="150" stroke="${colors.hourHand}" stroke-width="3.5" filter="url(#drop-shadow)"/>
+        <circle cx="150" cy="92" r="7.5" fill="#001a3d" stroke="${colors.hourHand}" stroke-width="2.5"/>
       </g>
       
       <!-- Minute Hand (Crisp White Breguet Moon Hand) -->
       <g class="hand minute-hand" transform="rotate(${time.minuteAngle} 150 150)">
-        <line x1="150" y1="42" x2="150" y2="150" stroke="#ffffff" stroke-width="2.8" filter="url(#drop-shadow)"/>
-        <circle cx="150" cy="60" r="6.5" fill="#001a3d" stroke="#ffffff" stroke-width="2"/>
+        <line x1="150" y1="42" x2="150" y2="150" stroke="${colors.minuteHand}" stroke-width="2.8" filter="url(#drop-shadow)"/>
+        <circle cx="150" cy="60" r="6.5" fill="#001a3d" stroke="${colors.minuteHand}" stroke-width="2"/>
       </g>
       
       ${showSeconds ? `

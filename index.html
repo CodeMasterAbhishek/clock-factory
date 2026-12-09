@@ -12,8 +12,8 @@
 
   <script>
     (function() {
-      var saved = localStorage.getItem('cf_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', saved);
+      try { var saved = localStorage.getItem('cf_theme') || 'light'; document.documentElement.setAttribute('data-theme', saved); } catch (e) {}
+
     })();
   </script>
 
@@ -52,7 +52,7 @@
 
       <!-- Right: Action Buttons -->
       <nav class="nav-actions">
-        <a href="https://github.com/CodeMasterAbhishek/clock-factory" target="_blank" class="icon-btn" aria-label="GitHub Repository" title="GitHub Repository">
+        <a href="https://github.com/CodeMasterAbhishek/clock-factory" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub Repository" title="GitHub Repository">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
           </svg>
@@ -854,13 +854,13 @@
           </div>
         </article>
 
-        <article class="clock-card" data-category="sport" data-theme="diver" data-title="Ocean Diver Pro Submariner Ceramic Bezel Watch">
+        <article class="clock-card" data-category="sport" data-theme="diver" data-title="Ocean Diver Pro Ceramic Bezel Watch">
           <div class="card-image-container">
             <analog-clock theme="diver" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">sport</div>
-            <h3 class="card-title">Ocean Diver Pro Submariner Ceramic Bezel Watch</h3>
+            <h3 class="card-title">Ocean Diver Pro Ceramic Bezel Watch</h3>
           </div>
         </article>
 
@@ -914,103 +914,103 @@
           </div>
         </article>
 
-        <article class="clock-card" data-category="luxury" data-theme="rolex-submariner" data-title="Rolex Submariner Dive Watch">
+        <article class="clock-card" data-category="luxury" data-theme="rolex-submariner" data-title="Deep Diver Watch Tribute">
           <div class="card-image-container">
             <analog-clock theme="rolex-submariner" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">luxury</div>
-            <h3 class="card-title">Rolex Submariner</h3>
+            <h3 class="card-title">Deep Diver Tribute</h3>
           </div>
         </article>
 
-        <article class="clock-card" data-category="luxury" data-theme="rolex-daytona" data-title="Rolex Daytona Chronograph">
+        <article class="clock-card" data-category="luxury" data-theme="rolex-daytona" data-title="Cosmograph Chronograph Tribute">
           <div class="card-image-container">
             <analog-clock theme="rolex-daytona" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">luxury</div>
-            <h3 class="card-title">Rolex Daytona</h3>
+            <h3 class="card-title">Cosmograph Tribute</h3>
           </div>
         </article>
 
-        <article class="clock-card" data-category="luxury" data-theme="patek-philippe-nautilus" data-title="Patek Philippe Nautilus">
+        <article class="clock-card" data-category="luxury" data-theme="patek-philippe-nautilus" data-title="Porthole Sport Watch Tribute">
           <div class="card-image-container">
             <analog-clock theme="patek-philippe-nautilus" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">luxury</div>
-            <h3 class="card-title">Patek Philippe Nautilus</h3>
+            <h3 class="card-title">Porthole Sport Tribute</h3>
           </div>
         </article>
 
-        <article class="clock-card" data-category="luxury" data-theme="audemars-piguet-royal-oak" data-title="Audemars Piguet Royal Oak">
+        <article class="clock-card" data-category="luxury" data-theme="audemars-piguet-royal-oak" data-title="Royal Octagon Watch Tribute">
           <div class="card-image-container">
             <analog-clock theme="audemars-piguet-royal-oak" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">luxury</div>
-            <h3 class="card-title">Audemars Piguet Royal Oak</h3>
+            <h3 class="card-title">Royal Octagon Tribute</h3>
           </div>
         </article>
 
-        <article class="clock-card" data-category="luxury" data-theme="omega-speedmaster" data-title="Omega Speedmaster Moonwatch">
+        <article class="clock-card" data-category="luxury" data-theme="omega-speedmaster" data-title="Lunar Chronograph Tribute">
           <div class="card-image-container">
             <analog-clock theme="omega-speedmaster" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">luxury</div>
-            <h3 class="card-title">Omega Speedmaster</h3>
+            <h3 class="card-title">Lunar Chrono Tribute</h3>
           </div>
         </article>
 
-        <article class="clock-card" data-category="luxury" data-theme="tag-heuer-monaco" data-title="TAG Heuer Monaco">
+        <article class="clock-card" data-category="luxury" data-theme="tag-heuer-monaco" data-title="Monte Carlo Racing Chronograph Tribute">
           <div class="card-image-container">
             <analog-clock theme="tag-heuer-monaco" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">luxury</div>
-            <h3 class="card-title">TAG Heuer Monaco</h3>
+            <h3 class="card-title">Monte Carlo Racing Tribute</h3>
           </div>
         </article>
 
-        <article class="clock-card" data-category="luxury" data-theme="breitling-navitimer" data-title="Breitling Navitimer">
+        <article class="clock-card" data-category="luxury" data-theme="breitling-navitimer" data-title="Aviator Slide-Rule Chronograph Tribute">
           <div class="card-image-container">
             <analog-clock theme="breitling-navitimer" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">luxury</div>
-            <h3 class="card-title">Breitling Navitimer</h3>
+            <h3 class="card-title">Aviator Slide-Rule Tribute</h3>
           </div>
         </article>
 
-        <article class="clock-card" data-category="luxury" data-theme="cartier-santos" data-title="Cartier Santos">
+        <article class="clock-card" data-category="luxury" data-theme="cartier-santos" data-title="Classique Square Roman Tribute">
           <div class="card-image-container">
             <analog-clock theme="cartier-santos" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">luxury</div>
-            <h3 class="card-title">Cartier Santos</h3>
+            <h3 class="card-title">Classique Square Tribute</h3>
           </div>
         </article>
 
-        <article class="clock-card" data-category="luxury" data-theme="iwc-portugieser" data-title="IWC Portugieser">
+        <article class="clock-card" data-category="luxury" data-theme="iwc-portugieser" data-title="Portuguese Regulator Dress Tribute">
           <div class="card-image-container">
             <analog-clock theme="iwc-portugieser" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">luxury</div>
-            <h3 class="card-title">IWC Portugieser</h3>
+            <h3 class="card-title">Portuguese Dress Tribute</h3>
           </div>
         </article>
 
-        <article class="clock-card" data-category="luxury" data-theme="titan-edge" data-title="Titan Edge">
+        <article class="clock-card" data-category="luxury" data-theme="titan-edge" data-title="Minimal Ultra-Slim Quartz Tribute">
           <div class="card-image-container">
             <analog-clock theme="titan-edge" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">luxury</div>
-            <h3 class="card-title">Titan Edge</h3>
+            <h3 class="card-title">Minimal Ultra-Slim Tribute</h3>
           </div>
         </article>
 
@@ -1278,35 +1278,35 @@
 
         
 
-        <article class="clock-card" data-category="games" data-theme="pokemon" data-title="Pokemon Pokeball Pikachu Lightning Watch">
+        <article class="clock-card" data-category="games" data-theme="pokemon" data-title="Volt Sphere Lightning Watch Tribute">
           <div class="card-image-container">
             <analog-clock theme="pokemon" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">games</div>
-            <h3 class="card-title">Pokemon Pokeball Pikachu Lightning Watch</h3>
+            <h3 class="card-title">Volt Sphere Lightning Watch Tribute</h3>
           </div>
         </article>
 
         
 
-        <article class="clock-card" data-category="games" data-theme="mario" data-title="Super Mario Bros Mushroom Kingdom Super Star Watch">
+        <article class="clock-card" data-category="games" data-theme="mario" data-title="Pixel Star Kingdom Watch Tribute">
           <div class="card-image-container">
             <analog-clock theme="mario" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">games</div>
-            <h3 class="card-title">Super Mario Bros Mushroom Kingdom Super Star Watch</h3>
+            <h3 class="card-title">Pixel Star Kingdom Watch Tribute</h3>
           </div>
         </article>
 
-        <article class="clock-card" data-category="games" data-theme="cyberpunk2077" data-title="Cyberpunk 2077 Night City Yellow HUD Watch">
+        <article class="clock-card" data-category="games" data-theme="cyberpunk2077" data-title="Night Runner Yellow HUD Tribute">
           <div class="card-image-container">
             <analog-clock theme="cyberpunk2077" timezone="" size="100%" smooth></analog-clock>
           </div>
           <div class="card-content">
             <div class="card-category">games</div>
-            <h3 class="card-title">Cyberpunk 2077 Night City Yellow HUD Watch</h3>
+            <h3 class="card-title">Night Runner Yellow HUD Tribute</h3>
           </div>
         </article>
 
@@ -1452,7 +1452,7 @@
       </div>
     </main>
 
-  <div id="studio-modal" class="modal-backdrop">
+  <div id="studio-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitleText" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
         <h2 class="modal-title" id="modalTitleText">India</h2>
@@ -1558,22 +1558,22 @@
                 <option value="sun">Happy Sun</option>
                 <option value="kawaii">Kawaii Pastel Blushing Alarm Clock with Bells and Smile</option>
                 <option value="cottagecore">Cottagecore Mushroom Forest Daisy Floral Clock</option>
-                <option value="diver">Ocean Diver Pro Submariner Ceramic Bezel Watch</option>
+                <option value="diver">Ocean Diver Pro Ceramic Bezel Watch</option>
                 <option value="cyberpunk">Cyberpunk Neon Sci-Fi HUD Radar Hologram</option>
                 <option value="synthwave">80s Retro Outrun Synthwave Horizon Sunset</option>
                 <option value="swiss">Swiss Railway Station Clock Mondaine Lollipop</option>
                 <option value="racing">Motorsport Racing Tachometer RPM Gauge</option>
                 <option value="luxury">Luxury Chronometer Roman Numerals Gold Bezel</option>
-                <option value="rolex-submariner">Rolex Submariner Dive Watch</option>
-                <option value="rolex-daytona">Rolex Daytona Chronograph</option>
-                <option value="patek-philippe-nautilus">Patek Philippe Nautilus</option>
-                <option value="audemars-piguet-royal-oak">Audemars Piguet Royal Oak</option>
-                <option value="omega-speedmaster">Omega Speedmaster Moonwatch</option>
-                <option value="tag-heuer-monaco">TAG Heuer Monaco</option>
-                <option value="breitling-navitimer">Breitling Navitimer</option>
-                <option value="cartier-santos">Cartier Santos</option>
-                <option value="iwc-portugieser">IWC Portugieser</option>
-                <option value="titan-edge">Titan Edge</option>
+                <option value="rolex-submariner">Deep Diver Watch Tribute</option>
+                <option value="rolex-daytona">Cosmograph Chronograph Tribute</option>
+                <option value="patek-philippe-nautilus">Porthole Sport Watch Tribute</option>
+                <option value="audemars-piguet-royal-oak">Royal Octagon Watch Tribute</option>
+                <option value="omega-speedmaster">Lunar Chronograph Tribute</option>
+                <option value="tag-heuer-monaco">Monte Carlo Racing Chronograph Tribute</option>
+                <option value="breitling-navitimer">Aviator Slide-Rule Chronograph Tribute</option>
+                <option value="cartier-santos">Classique Square Roman Tribute</option>
+                <option value="iwc-portugieser">Portuguese Regulator Dress Tribute</option>
+                <option value="titan-edge">Minimal Ultra-Slim Quartz Tribute</option>
                 <option value="galaxy">Cosmic Galaxy Orbit Nebula Planetary Clock</option>
                 <option value="pilot">Aviator Flieger Pilot Cockpit Instrument</option>
                 <option value="matrix">Matrix CRT Terminal Phosphor Green Hacker</option>
@@ -1600,9 +1600,9 @@
                 <option value="sweden">Sweden Sverige Nordic Cross Watch</option>
                 <option value="south-africa">South Africa Rainbow Nation Flag Watch</option>
                 <option value="uae">UAE Falcon United Arab Emirates Dubai Watch</option>
-                <option value="pokemon">Pokemon Pokeball Pikachu Lightning Watch</option>
-                <option value="mario">Super Mario Bros Mushroom Kingdom Super Star Watch</option>
-                <option value="cyberpunk2077">Cyberpunk 2077 Night City Yellow HUD Watch</option>
+                <option value="pokemon">Volt Sphere Lightning Watch Tribute</option>
+                <option value="mario">Pixel Star Kingdom Watch Tribute</option>
+                <option value="cyberpunk2077">Night Runner Yellow HUD Tribute</option>
                 <option value="russia">Russia Tricolor Double-Headed Eagle Watch</option>
                 <option value="israel">Israel Magen David Star of David Watch</option>
                 <option value="singapore">Singapore Lion City Crescent Moon Watch</option>
@@ -1687,13 +1687,13 @@
         </svg>
         <span>CLOCK FACTORY</span>
       </div>
-      <p class="footer-desc">A zero-dependency, customizable analog clock Web Component library with 150+ unique vector themes for HTML, React, Vue & modern web frameworks.</p>
+      <p class="footer-desc">A zero-dependency, customizable analog clock Web Component library with 132 unique vector themes for HTML, React, Vue & modern web frameworks.</p>
       <div class="footer-links">
-        <a href="https://github.com/CodeMasterAbhishek/clock-factory" target="_blank" class="footer-link">GitHub</a>
+        <a href="https://github.com/CodeMasterAbhishek/clock-factory" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
         <span class="footer-dot">·</span>
-        <a href="https://github.com/CodeMasterAbhishek/clock-factory/blob/main/DOCUMENTATION.md" target="_blank" class="footer-link">Documentation</a>
+        <a href="https://github.com/CodeMasterAbhishek/clock-factory/blob/main/DOCUMENTATION.md" target="_blank" rel="noopener noreferrer" class="footer-link">Documentation</a>
         <span class="footer-dot">·</span>
-        <span class="footer-link">Proprietary License</span>
+        <a href="./LICENSE" class="footer-link">MIT License</a>
         <span class="footer-dot">·</span>
         <span class="footer-link">Pure SVG Vector</span>
       </div>

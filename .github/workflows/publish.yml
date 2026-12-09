@@ -2,22 +2,23 @@ name: Publish to NPM
 
 on:
   push:
-    branches:
-      - main
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 concurrency:
   group: npm-publish
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  id-token: write
+permissions: {}
 
 jobs:
   publish:
     name: Build & Publish Package
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
 
     steps:
       - name: Checkout repository
@@ -31,8 +32,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: Update npm to latest (requires npm 11.5+ for Trusted Publishing)
-        run: npm install -g npm@latest
+      - name: Ensure npm 11.5+ for Trusted Publishing
+        run: |
+          set -euo pipefail
+          NPM_VER=$(npm -v)
+          echo "Current npm version: $NPM_VER"
+          if ! node -e "const [maj, min] = process.argv[1].split('.').map(Number); process.exit(maj > 11 || (maj === 11 && min >= 5) ? 0 : 1)" "$NPM_VER"; then
+            npm install -g npm@^11.5.0
+          fi
 
       - name: Install dependencies
         run: npm ci
@@ -40,44 +47,61 @@ jobs:
       - name: Check version and auto-bump if needed
         id: version_check
         run: |
+          set -euo pipefail
           PKG_NAME=$(node -p "require('./package.json').name")
           LOCAL_VERSION=$(node -p "require('./package.json').version")
           echo "Package: $PKG_NAME"
           echo "Local version in package.json: $LOCAL_VERSION"
 
-          # Check if this exact version is already published on npm
-          EXISTS=$(npm view "${PKG_NAME}@${LOCAL_VERSION}" version 2>/dev/null || echo "")
+          # Distinguish 404 (not published yet) from transient registry/network failures
+          set +e
+          VIEW_OUT=$(npm view "${PKG_NAME}@${LOCAL_VERSION}" version 2>&1)
+          VIEW_RC=$?
+          set -e
 
-          if [ -n "$EXISTS" ]; then
+          if [ "$VIEW_RC" -eq 0 ] && [ -n "$VIEW_OUT" ]; then
             echo "Version $LOCAL_VERSION is already published on NPM."
             echo "Auto-bumping patch version so recent changes/documentation are published..."
-            LATEST_NPM=$(npm view "${PKG_NAME}" version 2>/dev/null || echo "$LOCAL_VERSION")
+            LATEST_NPM=$(npm view "${PKG_NAME}" version)
             npm version "$LATEST_NPM" --no-git-tag-version --allow-same-version
             npm version patch --no-git-tag-version
             FINAL_VERSION=$(node -p "require('./package.json').version")
             echo "Bumped to new version: $FINAL_VERSION"
             echo "bumped=true" >> "$GITHUB_OUTPUT"
             echo "version=$FINAL_VERSION" >> "$GITHUB_OUTPUT"
-          else
+          elif echo "$VIEW_OUT" | grep -q "E404"; then
             echo "Local version $LOCAL_VERSION has not been published to NPM yet."
             echo "Using version: $LOCAL_VERSION"
             echo "bumped=false" >> "$GITHUB_OUTPUT"
             echo "version=$LOCAL_VERSION" >> "$GITHUB_OUTPUT"
+          else
+            echo "npm view failed unexpectedly:" >&2
+            echo "$VIEW_OUT" >&2
+            exit 1
           fi
+
+      - name: Typecheck
+        run: npx tsc --noEmit
 
       - name: Build production bundles
         run: npm run build
 
-      - name: Publish to NPM (Trusted Publisher / OIDC)
-        run: npm publish --access public --provenance
+      - name: Run test suite
+        run: npm test
 
-      - name: Commit and push bumped version to GitHub
+      - name: Publish to NPM (Trusted Publisher / OIDC)
+        run: npm publish --access public --provenance --ignore-scripts
+
+      - name: Commit and push bumped version and dist to GitHub
         if: steps.version_check.outputs.bumped == 'true'
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add package.json package-lock.json
-          git commit -m "chore(release): v${{ steps.version_check.outputs.version }} [skip ci]"
-          git tag "v${{ steps.version_check.outputs.version }}"
-          git pull --rebase origin main
-          git push origin main --tags
+          git add package.json package-lock.json dist
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): v${{ steps.version_check.outputs.version }} [skip ci]"
+            git tag "v${{ steps.version_check.outputs.version }}"
+            git pull --rebase origin main
+            git push origin HEAD:main --tags
+          fi

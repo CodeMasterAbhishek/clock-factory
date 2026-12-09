@@ -2,7 +2,7 @@ import { ClockThemeRenderer, ThemeColors, ClockOptions, TimeData } from '../type
 
 export const patek_philippe_nautilusTheme: ClockThemeRenderer = {
   name: 'Patek Philippe Nautilus',
-  description: 'Luxury sports watch with an iconic porthole-inspired octagonal bezel and horizontal embossed dial',
+  description: 'Luxury sports watch tribute with a porthole-inspired octagonal bezel and horizontal embossed dial',
   defaultColors: {
     face: '#1d2a3a', // Navy blue
     dialBorder: '#c0c0c0',
@@ -63,11 +63,11 @@ export const patek_philippe_nautilusTheme: ClockThemeRenderer = {
       
       <!-- Date Window at 3 o'clock -->
       <rect x="230" y="140" width="22" height="20" fill="#ffffff" stroke="#c0c0c0" stroke-width="1"/>
-      <text x="241" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#000000">18</text>
+      <text x="241" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#000000">${time.date ?? 18}</text>
       
-      <!-- Logo and Text -->
-      <text x="150" y="90" text-anchor="middle" font-family="'Times New Roman', serif" font-size="11" font-weight="bold" fill="#ffffff">PATEK PHILIPPE</text>
-      <text x="150" y="105" text-anchor="middle" font-family="'Times New Roman', serif" font-size="8" fill="#ffffff">GENEVE</text>
+      <!-- Label and Text -->
+      <text x="150" y="90" text-anchor="middle" font-family="'Times New Roman', serif" font-size="11" font-weight="bold" fill="#ffffff" letter-spacing="1">PORTHOLE</text>
+      <text x="150" y="105" text-anchor="middle" font-family="'Times New Roman', serif" font-size="8" fill="#ffffff" letter-spacing="1">GENEVA</text>
       <text x="150" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#888888">SWISS</text>
     `;
   },
@@ -88,9 +88,11 @@ export const patek_philippe_nautilusTheme: ClockThemeRenderer = {
       <!-- Second Hand -->
       <g class="hand second-hand" transform="rotate(${time.secondAngle} 150 150)">
         <line x1="150" y1="180" x2="150" y2="35" stroke="${colors.secondHand}" stroke-width="1.5"/>
-        <circle cx="150" cy="150" r="3" fill="${colors.secondHand}"/>
       </g>
       ` : ''}
+
+      <!-- Center Cap -->
+      <circle cx="150" cy="150" r="3.5" fill="${colors.centerCap}"/>
     `;
   }
 };

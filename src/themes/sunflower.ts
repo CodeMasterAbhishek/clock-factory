@@ -100,20 +100,20 @@ export const sunflowerTheme: ClockThemeRenderer = {
       <g filter="url(#hand_shadow)">
         <!-- Hour Hand: Dark Amber Timber Blade -->
         <g transform="rotate(${time.hourAngle} 150 150)">
-          <polygon points="146,150 154,150 150,75" fill="#78350f" stroke="#ffffff" stroke-width="1.2"/>
+          <polygon points="146,150 154,150 150,75" fill="${colors.hourHand}" stroke="#ffffff" stroke-width="1.2"/>
           <circle cx="150" cy="75" r="3.5" fill="#facc15"/>
         </g>
         <!-- Minute Hand: Golden Honey Blade -->
         <g transform="rotate(${time.minuteAngle} 150 150)">
-          <polygon points="147,150 153,150 150,35" fill="#b45309" stroke="#ffffff" stroke-width="1.2"/>
+          <polygon points="147,150 153,150 150,35" fill="${colors.minuteHand}" stroke="#ffffff" stroke-width="1.2"/>
           <circle cx="150" cy="35" r="3" fill="#fef08a"/>
         </g>
         ${options.showSeconds !== false ? `
         <!-- Second Hand: Radiant Gold Seed Needle -->
         <g transform="rotate(${time.secondAngle} 150 150)">
-          <line x1="150" y1="165" x2="150" y2="18" stroke="#eab308" stroke-width="1.8"/>
+          <line x1="150" y1="165" x2="150" y2="18" stroke="${colors.secondHand}" stroke-width="1.8"/>
           <circle cx="150" cy="18" r="3" fill="#fef08a" stroke="#78350f" stroke-width="0.8"/>
-          <circle cx="150" cy="150" r="3" fill="#eab308"/>
+          <circle cx="150" cy="150" r="3" fill="${colors.secondHand}"/>
         </g>
         ` : ''}
         <circle cx="150" cy="150" r="5.5" fill="#78350f" stroke="#ffffff" stroke-width="1.5"/>

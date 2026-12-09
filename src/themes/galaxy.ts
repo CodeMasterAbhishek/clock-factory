@@ -39,11 +39,40 @@ export const galaxyTheme: ClockThemeRenderer = {
     }
 
     const labelText = options.label || 'COSMOS // ORBIT';
+    const dialFill = options.faceColor ? colors.face : 'url(#galaxy-nebula)';
 
     return `
+      <defs>
+        <radialGradient id="galaxy-nebula" cx="45%" cy="40%" r="65%">
+          <stop offset="0%" stop-color="#2e1065"/>
+          <stop offset="45%" stop-color="#170a36"/>
+          <stop offset="100%" stop-color="${colors.face}"/>
+        </radialGradient>
+        <filter id="neon-glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="gold-glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+          <feGaussianBlur stdDeviation="2.2" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="pink-glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
       
       <!-- Deep Cosmic Nebula Outer Dial -->
-      <circle cx="150" cy="150" r="145" fill="url(#galaxy-nebula)" stroke="${colors.dialBorder}" stroke-width="2.5" filter="url(#neon-glow)"/>
+      <circle cx="150" cy="150" r="145" fill="${dialFill}" stroke="${colors.dialBorder}" stroke-width="2.5" filter="url(#neon-glow)"/>
       
       <!-- Celestial Orbital Rings -->
       <ellipse cx="150" cy="150" rx="125" ry="60" fill="none" stroke="#7e22ce" stroke-width="0.8" opacity="0.6" transform="rotate(-25 150 150)"/>

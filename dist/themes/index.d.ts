@@ -1,4 +1,4 @@
-import { ClockThemeRenderer } from '../types';
+import { builtInThemes, getTheme, registerTheme, getAvailableThemes } from './registry';
 import { alienTheme } from './alien';
 import { argentinaTheme } from './argentina';
 import { audemars_piguet_royal_oakTheme } from './audemars_piguet_royal_oak';
@@ -131,8 +131,5 @@ import { vintageTheme } from './vintage';
 import { volcanoTheme } from './volcano';
 import { warpTheme } from './warp';
 import { waterfallTheme } from './waterfall';
-export declare const builtInThemes: Record<string, ClockThemeRenderer>;
-export declare function getTheme(themeName?: string): ClockThemeRenderer;
-export declare function registerTheme(theme: ClockThemeRenderer): void;
-export declare function getAvailableThemes(): string[];
+export { builtInThemes, getTheme, registerTheme, getAvailableThemes };
 export { alienTheme, argentinaTheme, audemars_piguet_royal_oakTheme, auroraTheme, aurora_tromsoTheme, australiaTheme, autumnTheme, autumn_forestTheme, bamboo_zenTheme, baseball_diamondTheme, basketballTheme, bonsaiTheme, boxing_ringTheme, brazilTheme, breitling_navitimerTheme, cactusTheme, canadaTheme, cartier_santosTheme, cherry_blossomTheme, chronographTheme, coral_reefTheme, cottagecoreTheme, cricket_stadiumTheme, crystal_caveTheme, cyberdeckTheme, cyberpunkTheme, cyberpunk2077Theme, cycling_velodromeTheme, dandelionTheme, desert_dunesTheme, diverTheme, earth_planetTheme, egyptTheme, eiffel_towerTheme, firefly_meadowTheme, football_soccerTheme, forestTheme, formula1_racingTheme, franceTheme, fujiTheme, galaxyTheme, geodeTheme, germanyTheme, glacier_fjordTheme, golf_linksTheme, grand_canyonTheme, greeceTheme, gshockTheme, hiveTheme, holoTheme, indiaTheme, indonesiaTheme, israelTheme, italyTheme, iwc_portugieserTheme, japanTheme, jupiter_planetTheme, kawaiiTheme, lotusTheme, luxuryTheme, machu_picchuTheme, maldivesTheme, marioTheme, mars_planetTheme, matrixTheme, mechaTheme, mercury_planetTheme, mexicoTheme, monarch_migrationTheme, monsteraTheme, moon_lunarTheme, mountain_sunriseTheme, mushroomTheme, neptune_planetTheme, netherlandsTheme, newZealandTheme, norwayTheme, oceanTheme, ocean_bioluminescenceTheme, omega_speedmasterTheme, owlTheme, patek_philippe_nautilusTheme, penguinTheme, pilotTheme, pokemonTheme, pyramidsTheme, quantumTheme, racingTheme, radarTheme, rainforest_canopyTheme, rolex_daytonaTheme, rolex_submarinerTheme, russiaTheme, santoriniTheme, saturn_planetTheme, scuba_divingTheme, singaporeTheme, skateboarding_streetTheme, snowboarding_winterTheme, southAfricaTheme, southKoreaTheme, spainTheme, starshipTheme, sunTheme, sun_fusionTheme, sunflowerTheme, surfing_pipelineTheme, swedenTheme, swissTheme, switzerlandTheme, synthwaveTheme, tag_heuer_monacoTheme, taj_mahalTheme, tennis_slamTheme, terrariumTheme, thailandTheme, thunderstorm_cloudTheme, timemachineTheme, titan_edgeTheme, tree_ringsTheme, triathlonTheme, uaeTheme, ukTheme, uranus_planetTheme, usaTheme, veniceTheme, venus_planetTheme, vietnamTheme, vintageTheme, volcanoTheme, warpTheme, waterfallTheme, };

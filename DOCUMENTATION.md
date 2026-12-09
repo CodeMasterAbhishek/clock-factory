@@ -12,17 +12,18 @@ The `<analog-clock>` element accepts the following attributes:
 
 | Attribute | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `theme` | `string` | `"swiss"` | Dial theme identifier (see [Available Themes](#available-themes)). |
+| `theme` | `string` | `"diver"` | Dial theme identifier (see [Available Themes](#available-themes)); falls back to `"swiss"` if unknown. |
 | `timezone` | `string` | Local | Valid IANA timezone string (e.g., `"UTC"`, `"Asia/Tokyo"`). |
 | `smooth` | `boolean` | `true` | `true` for 60 FPS continuous sweep, `false` for 1-second ticks. |
 | `size` | `string` | `"100%"` | Clock dimensions (e.g., `"250px"`, `"16rem"`, `"100%"`). |
-| `accent-color` | `string` | *Theme default* | Override color for second hand, accents, and center hub. |
-| `face-color` | `string` | *Theme default* | Override background color for the clock dial. |
-| `hand-color` | `string` | *Theme default* | Override color for hour and minute hands. |
+| `accent-color` | `string` | *Theme default* | Override color for second hand, accents, and center hub (on themes using `colors.accent`/`secondHand`). |
+| `face-color` | `string` | *Theme default* | Override background color for the clock dial (on themes using `colors.face`). |
+| `hand-color` | `string` | *Theme default* | Override color for hour and minute hands (on themes using `colors.hourHand`/`minuteHand`). |
 | `show-seconds` | `boolean` | `true` | Show or hide the second hand. |
-| `show-numbers` | `boolean` | `true` | Show or hide hour numerals / markers. |
-| `show-ticks` | `boolean` | `true` | Show or hide minute and hour tick marks. |
-| `label` | `string` | *Theme default* | Custom dial inscription text. |
+| `show-numbers` | `boolean \| "arabic" \| "roman"` | `true` | Show or hide hour numerals on themes that render numerals. |
+| `show-ticks` | `boolean` | `true` | Show or hide minute tick marks on themes that support toggling ticks. |
+| `show-date` | `boolean` | *Theme default* | Toggle date display where supported by a theme. |
+| `label` | `string` | *Theme default* | Custom dial inscription text on themes that render a dial label. |
 
 ### Element Methods
 
@@ -57,7 +58,7 @@ Instances of `AnalogClock` expose the following methods when accessed via JavaSc
 | `skateboarding_street` | **Street Skatepark** | Concrete bowl skate park texture with skate deck silhouette and urethane wheels |
 | `baseball_diamond` | **Major League Diamond** | Red clay infield dirt and outfield lawn grass with double red-stitched baseball dial |
 | `surfing_pipeline` | **Banzai Pipeline** | Giant ocean barrel wave with translucent turquoise curling lip, foamy white water spray, and surfer carving the pocket |
-| `diver` | **Ocean Diver Pro Submariner Ceramic Bezel Watch** | Pro Diver watch with notched ceramic bezel, luminous geometric indices, and Mercedes-style hands |
+| `diver` | **Ocean Diver Pro Ceramic Bezel Watch** | Pro Diver watch with notched ceramic bezel, luminous geometric indices, and Mercedes-style hands |
 | `racing` | **Motorsport Racing Tachometer RPM Gauge** | Motorsport racing speedometer with carbon-fiber textured dial, high-RPM redline gauge zone, and racing needle |
 | `pilot` | **Aviator Flieger Pilot Cockpit Instrument** | Aviation Flieger pilot watch with cockpit matte black dial, high-vis sword hands, and 12-hour triangle |
 | `gshock` | **Tactical Stealth Armored Bezel Military Field Watch** | Tactical stealth field watch with armored octagonal bezel, corner hex bolts, and stencil typography |
@@ -169,16 +170,16 @@ Instances of `AnalogClock` expose the following methods when accessed via JavaSc
 | :--- | :--- | :--- |
 | `swiss` | **Swiss Railway Station Clock Mondaine Lollipop** | Iconic Swiss Railway station clock with high-contrast dial and signature lollipop second hand |
 | `luxury` | **Luxury Chronometer Roman Numerals Gold Bezel** | Prestige luxury chronograph with Roman numerals, brushed gold bezel, and refined sub-dial textures |
-| `rolex-submariner` | **Rolex Submariner Dive Watch** | Iconic dive watch with a black dial, mercedes hands, and a diver bezel |
-| `rolex-daytona` | **Rolex Daytona Chronograph** | Legendary chronograph with a tachymetric scale bezel and three sub-dials |
-| `patek-philippe-nautilus` | **Patek Philippe Nautilus** | Luxury sports watch with an iconic porthole-inspired octagonal bezel and horizontal embossed dial |
-| `audemars-piguet-royal-oak` | **Audemars Piguet Royal Oak** | Iconic octagonal bezel with hexagonal screws and tapisserie dial |
-| `omega-speedmaster` | **Omega Speedmaster Moonwatch** | The Moonwatch, iconic chronograph with a black dial and tachymeter bezel |
-| `tag-heuer-monaco` | **TAG Heuer Monaco** | Iconic square-cased chronograph with a blue dial, made famous by Steve McQueen |
-| `breitling-navitimer` | **Breitling Navitimer** | Legendary aviation chronograph with a complex slide rule bezel and three sub-dials |
-| `cartier-santos` | **Cartier Santos** | Classic square watch with rounded corners, 8 screws, and roman numerals |
-| `iwc-portugieser` | **IWC Portugieser** | Elegant chronometer with a clean silver dial, applied Arabic numerals and feuille (leaf) hands |
-| `titan-edge` | **Titan Edge** | Ultra-slim, minimalist quartz watch with a sleek black dial and two hands |
+| `rolex-submariner` | **Deep Diver Watch Tribute** | Classic dive watch tribute with a black dial, mercedes hands, and rotating diver bezel |
+| `rolex-daytona` | **Cosmograph Chronograph Tribute** | Motorsport chronograph tribute with a tachymetric scale bezel and three sub-dials |
+| `patek-philippe-nautilus` | **Porthole Sport Watch Tribute** | Luxury sports watch tribute with a porthole-inspired octagonal bezel and horizontal embossed dial |
+| `audemars-piguet-royal-oak` | **Royal Octagon Watch Tribute** | Octagonal bezel sports watch tribute with hexagonal screws and tapisserie dial |
+| `omega-speedmaster` | **Lunar Chronograph Tribute** | Lunar chronograph tribute with a matte black dial and tachymeter bezel |
+| `tag-heuer-monaco` | **Monte Carlo Racing Chronograph Tribute** | Square-cased motorsport chronograph tribute with a racing blue dial and dual square sub-dials |
+| `breitling-navitimer` | **Aviator Slide-Rule Chronograph Tribute** | Aviation chronograph tribute with a complex slide rule bezel and three sub-dials |
+| `cartier-santos` | **Classique Square Roman Tribute** | Classic square dress watch tribute with rounded corners, 8 bezel screws, and Roman numerals |
+| `iwc-portugieser` | **Portuguese Regulator Dress Tribute** | Classic dress chronometer tribute with a clean silver dial, applied Arabic numerals, and leaf hands |
+| `titan-edge` | **Minimal Ultra-Slim Quartz Tribute** | Ultra-slim minimalist quartz watch tribute with a sleek black dial and two hands |
 | `vintage` | **Victorian Antique Pocket Watch Parchment Breguet** | Antique Victorian pocket watch with parchment dial, ornate serif numerals, and filigree Breguet hands |
 
 ### Countries & National Heritage (29 Clocks)
@@ -221,9 +222,9 @@ Instances of `AnalogClock` expose the following methods when accessed via JavaSc
 
 | Theme ID | Name | Description |
 | :--- | :--- | :--- |
-| `pokemon` | **Pokemon Pokeball Pikachu Lightning Watch** | Pokémon Pokéball watch with red & white split dial, central release button hub, and Pikachu lightning bolt second hand |
-| `mario` | **Super Mario Bros Mushroom Kingdom Super Star Watch** | Super Mario Bros watch with Mushroom Kingdom sky blue dial, Super Star motif, and pixel brick chapter ring |
-| `cyberpunk2077` | **Cyberpunk 2077 Night City Yellow HUD Watch** | Cyberpunk 2077 Night City watch with electric yellow dial, HUD target reticle, and Samurai cyber-skull emblem |
+| `pokemon` | **Volt Sphere Lightning Watch Tribute** | Split red-and-white sphere tribute watch with central button hub and electric lightning bolt second hand |
+| `mario` | **Pixel Star Kingdom Watch Tribute** | Retro 8-bit sky-blue platformer tribute watch with smiling star emblem and golden chapter indices |
+| `cyberpunk2077` | **Night Runner Yellow HUD Tribute** | High-voltage yellow cybernetic HUD tribute watch with target reticle and cyber-skull emblem |
 
 ---
 
